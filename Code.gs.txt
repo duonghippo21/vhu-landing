@@ -1,0 +1,148 @@
+/**
+ * Landing page MOS · TOEIC · VSTEP – Sinh viên VHU
+ * Trung tâm Ngoại ngữ Tin học Mini Hippo
+ *
+ * Trang web + form đăng ký, data ghi thẳng vào Google Sheet.
+ * Cách cài: xem hướng dẫn đi kèm (Triển khai > Ứng dụng web).
+ */
+
+// ====== CẤU HÌNH ======
+const SHEET_ID   = '1jFfuDvIi2UQWVz5Z2okrudjm9OUz2SBK8tZ25f4qMTE'; // Sheet nhận data
+const SHEET_NAME = 'Đăng ký';                                       // Tên tab nhận data
+const NOTIFY_EMAILS = '';   // Email nhận thông báo khi có đăng ký mới, cách nhau dấu phẩy. Để trống = tắt.
+const DUP_WINDOW_HOURS = 72; // Cùng SĐT đăng ký lại trong X giờ thì đánh dấu "Trùng"
+
+const HEADERS = ['Thời gian', 'Họ và tên', 'SĐT / Zalo', 'Khoa – Năm', 'Khóa quan tâm',
+  'Hình thức học', 'Nguồn (utm_source)', 'Chiến dịch (utm_campaign)', 'Trùng SĐT',
+  'Trạng thái', 'TVV phụ trách', 'Ghi chú'];
+
+const COURSES = ['MOS Word + Excel', 'TOEIC 450', 'VSTEP B1', 'Khóa lấy gốc', 'Chưa biết, cần tư vấn'];
+const MODES   = ['Offline gần VHU', 'Online', 'Chưa chắc'];
+
+// ====== TRANG WEB ======
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Mini Hippo – MOS, TOEIC, VSTEP cho sinh viên VHU')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL); // cho phép nhúng vào website/Google Sites
+}
+
+// ====== NHẬN FORM ======
+function submitLead(form) {
+  form = form || {};
+
+  // Chống spam: ô ẩn "website" mà có dữ liệu thì bỏ qua (bot)
+  if (form.website) return { ok: true };
+
+  const name   = clean_(form.name, 80);
+  const phone  = normalizePhone_(form.phone);
+  const major  = clean_(form.major, 80);
+  const course = COURSES.indexOf(form.course) > -1 ? form.course : '';
+  const mode   = MODES.indexOf(form.mode) > -1 ? form.mode : '';
+
+  if (name.length < 2)  throw new Error('Vui lòng nhập họ và tên.');
+  if (!/^0\d{9}$/.test(phone)) throw new Error('Số điện thoại chưa đúng (10 số, bắt đầu bằng 0).');
+  if (!course) throw new Error('Vui lòng chọn khóa quan tâm.');
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = getSheet_();
+    const now = new Date();
+    const dup = isDuplicate_(sh, phone, now) ? 'Trùng' : '';
+
+    sh.appendRow([
+      now, name, "'" + phone, major, course, mode,
+      clean_(form.utm_source, 60), clean_(form.utm_campaign, 60),
+      dup, 'Mới', '', ''
+    ]);
+  } finally {
+    lock.releaseLock();
+  }
+
+  if (NOTIFY_EMAILS) {
+    try {
+      MailApp.sendEmail(NOTIFY_EMAILS,
+        '[Landing VHU] Đăng ký mới: ' + name + ' – ' + course,
+        'Họ tên: ' + name + '\nSĐT: ' + phone + '\nKhoa – Năm: ' + major +
+        '\nKhóa: ' + course + '\nHình thức: ' + mode +
+        '\nNguồn: ' + (form.utm_source || '') +
+        '\n\nXem sheet: https://docs.google.com/spreadsheets/d/' + SHEET_ID);
+    } catch (e) { console.warn('Gửi mail lỗi: ' + e); }
+  }
+  return { ok: true };
+}
+
+// ====== NHẬN FORM TỪ TRANG TRÊN VERCEL (hoặc web khác) ======
+function doPost(e) {
+  try {
+    const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    submitLead(data);
+    return json_({ ok: true });
+  } catch (err) {
+    return json_({ ok: false, error: String((err && err.message) || err) });
+  }
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// ====== CHẠY 1 LẦN ĐỂ ĐỊNH DẠNG SHEET ======
+function setup() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.getSheets()[0];
+    sh.setName(SHEET_NAME);
+  }
+  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
+    .setFontWeight('bold').setFontColor('#FFFFFF').setBackground('#0043D2');
+  sh.setFrozenRows(1);
+  sh.getRange('A:A').setNumberFormat('dd/MM/yyyy HH:mm');
+  sh.getRange('C:C').setNumberFormat('@');
+  [140, 180, 120, 160, 170, 140, 140, 170, 90, 120, 140, 220]
+    .forEach((w, i) => sh.setColumnWidth(i + 1, w));
+
+  // Ô chọn Trạng thái cho Sales
+  const rule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Mới', 'Đã gọi', 'Không nghe máy', 'Hẹn test', 'Đã test', 'Đã cọc', 'Đã đăng ký', 'Không quan tâm'], true)
+    .build();
+  sh.getRange(2, 10, 1000, 1).setDataValidation(rule);
+
+  // Tô màu dòng trùng SĐT
+  const dupRule = SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied('=$I2="Trùng"').setBackground('#FFF6DB')
+    .setRanges([sh.getRange(2, 1, 1000, HEADERS.length)]).build();
+  sh.setConditionalFormatRules([dupRule]);
+}
+
+// ====== HÀM PHỤ ======
+function getSheet_() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) { setup(); sh = ss.getSheetByName(SHEET_NAME); }
+  return sh;
+}
+
+function isDuplicate_(sh, phone, now) {
+  const last = sh.getLastRow();
+  if (last < 2) return false;
+  const start = Math.max(2, last - 300); // chỉ quét 300 dòng gần nhất
+  const rows = sh.getRange(start, 1, last - start + 1, 3).getValues();
+  const limit = DUP_WINDOW_HOURS * 3600 * 1000;
+  return rows.some(r => String(r[2]).replace(/\D/g, '') === phone &&
+    r[0] instanceof Date && now - r[0] < limit);
+}
+
+function normalizePhone_(p) {
+  let s = String(p || '').replace(/\D/g, '');
+  if (s.indexOf('84') === 0 && s.length === 11) s = '0' + s.slice(2);
+  return s;
+}
+
+function clean_(v, max) {
+  // Bỏ ký tự đầu =,+,-,@ để tránh chèn công thức vào Sheet
+  return String(v || '').trim().replace(/^[=+\-@]+/, '').slice(0, max);
+}
