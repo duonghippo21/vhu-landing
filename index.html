@@ -165,6 +165,40 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .ct-tab:active{transform:scale(.96)}
 @keyframes ctIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes ctItem{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+
+/* ===== Tinh chỉnh riêng cho điện thoại ===== */
+.swipe-hint{display:none}
+@media (max-width:640px){
+ header > div{padding:10px 16px !important}
+ header img{width:38px !important;height:38px !important}
+ .logo-sub{display:none}
+ header a[href="#dang-ky"]{padding:9px 14px !important;font-size:13px !important;min-height:40px !important}
+ section > div{padding-top:44px !important;padding-bottom:44px !important}
+ section[style*="max-width: 1200px"],section[style*="max-width: 880px"]{padding-top:40px !important;padding-bottom:40px !important}
+ #chuan-dau-ra{padding-bottom:8px !important}
+ h2{font-size:24px !important;line-height:1.25 !important}
+ .hero-cta{flex-wrap:nowrap !important;gap:10px !important}
+ .hero-cta a{flex:1;text-align:center;padding:14px 10px !important;font-size:15px !important;white-space:nowrap}
+ .hero-img{max-width:300px !important;margin:-8px auto 0}
+ section:first-of-type h1+p{font-size:16px !important}
+ .course-grid,.why-grid{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px !important;margin:0 -18px;padding:6px 18px 14px;scrollbar-width:none}
+ .course-grid::-webkit-scrollbar,.why-grid::-webkit-scrollbar{display:none}
+ .course-grid>div{flex:0 0 86%;scroll-snap-align:center;padding:22px !important}
+ .why-grid>div{flex:0 0 78%;scroll-snap-align:center}
+ .course-grid h3{font-size:24px !important}
+ .course-grid div[style*="justify-content: space-between; gap: 8px"]{font-size:14px}
+ .swipe-hint{display:block;margin:-14px 0 0;text-align:center;font-size:13px;font-weight:700;color:#0043D2}
+ .ct-tabs{flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+ .ct-tabs::-webkit-scrollbar{display:none}
+ .ct-tab{flex:0 0 auto;white-space:nowrap}
+ .ct-contact{display:none !important}
+ .ct-steps li{padding:10px 12px !important;row-gap:2px !important}
+ .ct-steps li span{font-size:14px;color:#3A4A6B}
+ .ct-facts div{grid-template-columns:92px minmax(0,1fr) !important;font-size:14px}
+ .cs-nav,.vd-nav{display:none !important}
+ .cs-badge{padding:8px 16px 8px 12px}.cs-badge b{font-size:24px}.cs-badge span{font-size:14px}
+ footer > div{padding-top:32px !important;padding-bottom:32px !important}
+}
 @media (max-width:900px){.ct-panel{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.ct-main,.ct-side{padding:20px}.ct-cols{grid-template-columns:minmax(0,1fr)}.ct-steps li{grid-template-columns:32px minmax(0,1fr)}.ct-steps li span{grid-column:2}.ct-title{font-size:22px !important}.ct-tab{padding:0 16px;font-size:15px}}
 @media (max-width:640px){
@@ -193,7 +227,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <div style="display: flex; align-items: center; gap: 12px">
 <img src="assets/4c006b3851.webp" alt="Logo Mini Hippo" style="width: 44px; height: 44px; border-radius: 50%">
-<div style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 700; font-size: 13px; color: #0043D2">Trung tâm Ngoại ngữ Tin học</span><span style="font-weight: 800; font-size: 19px; color: #0043D2">Mini Hippo</span></div>
+<div style="display: flex; flex-direction: column; line-height: 1.25"><span class="logo-sub" style="font-weight: 700; font-size: 13px; color: #0043D2">Trung tâm Ngoại ngữ Tin học</span><span style="font-weight: 800; font-size: 19px; color: #0043D2">Mini Hippo</span></div>
 </div>
 <nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 600">
 <a href="#chuan-dau-ra" style="text-decoration: none; color: #0B1B4D">Chuẩn đầu ra VHU</a>
@@ -214,13 +248,13 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <div style="align-self: flex-start; background: #FFC72C; color: #0B1B4D; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px">Dành riêng cho sinh viên Đại học Văn Hiến (VHU)</div>
 <h1 style="margin: 0; font-size: 46px; line-height: 1.18; font-weight: 800; color: #0A2A8A">Lấy chứng chỉ<br><span class="h1-certs" style="color: #0043D2; white-space: nowrap">MOS · TOEIC · VSTEP</span><br>ngay gần trường</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A4A6B">Lộ trình thiết kế đúng chuẩn đầu ra VHU: <b>MOS Word + Excel 700</b>, <b>TOEIC 450</b> hoặc <b>VSTEP B1</b>. Cơ sở Tân Phú cách trường vài phút, học Online hoặc Offline.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div class="hero-cta" style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#dang-ky" style="background: #0043D2; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 999px">Đăng ký test đầu vào</a>
 <a href="#khoa-hoc" style="background: #FFFFFF; border: 2px solid #0043D2; color: #0043D2; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: 999px">Xem học phí</a>
 </div>
 </div>
 <div style="flex: 1 1 min(440px, 100%); min-width: 0; display: flex; justify-content: center">
-<img src="assets/cca3e939e5.webp" alt="Linh vật hà mã Mini Hippo giơ ngón cái cạnh biểu tượng Word, Excel, PowerPoint" style="width: 100%; max-width: 560px; height: auto; display: block">
+<img src="assets/cca3e939e5.webp" class="hero-img" alt="Linh vật hà mã Mini Hippo giơ ngón cái cạnh biểu tượng Word, Excel, PowerPoint" style="width: 100%; max-width: 560px; height: auto; display: block">
 </div>
 </div>
 </section>
@@ -266,7 +300,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <h2 style="margin: 0; font-size: 32px; font-weight: 800; color: #0A2A8A">Học đúng – đủ – không thừa cho chuẩn đầu ra VHU</h2>
 <p style="margin: 0; font-size: 16px; color: #3A4A6B">Chỉ học những gì VHU yêu cầu, tiết kiệm thời gian và học phí.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 24px">
+<div class="course-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 24px">
 
 <!-- MOS -->
 <div style="background: #FFFFFF; border: 1px solid #DCE6F8; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 16px">
@@ -324,6 +358,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <a href="#dang-ky" style="background: #0043D2; color: #FFFFFF; text-decoration: none; font-weight: 700; text-align: center; padding: 14px; border-radius: 999px">Giữ chỗ lớp VSTEP B1</a>
 </div>
 </div>
+<p class="swipe-hint" aria-hidden="true">Vuốt ngang để xem 3 khóa →</p>
 <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5A6785; text-align: center">Giá “chỉ từ” là học phí nhóm (MOS nhóm 5 bạn, TOEIC và VSTEP nhóm 6 bạn), cập nhật 12/2026. Học phí niêm yết áp dụng khi tham gia chương trình chia sẻ bài viết của trung tâm.</p>
 <div style="background: #FFF6DB; border-radius: 18px; padding: 22px 26px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 min(520px, 100%); font-size: 16px; line-height: 1.6"><b>Mất gốc tiếng Anh?</b> Bắt đầu với <b>khóa lấy gốc 24 buổi</b> – học lại từ vựng, ngữ pháp, cách đặt câu – rồi vào TOEIC hoặc VSTEP B1 mà không bị “ngợp”.</div>
@@ -434,7 +469,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <!-- WHY -->
 <section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
 <h2 style="margin: 0; font-size: 32px; font-weight: 800; color: #0A2A8A; text-align: center">Vì sao sinh viên chọn Mini Hippo?</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px">
+<div class="why-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px">
 <div style="border: 1px solid #DCE6F8; border-radius: 18px; padding: 24px"><div style="font-size: 17px; font-weight: 700; margin-bottom: 6px; color: #0043D2">Một nơi đủ Tin học + Ngoại ngữ</div><div style="font-size: 15px; line-height: 1.6; color: #3A4A6B">Học viên cũ Tin học giảm 100.000đ khi học TOEIC.</div></div>
 <div style="border: 1px solid #DCE6F8; border-radius: 18px; padding: 24px"><div style="font-size: 17px; font-weight: 700; margin-bottom: 6px; color: #0043D2">Cam kết đầu ra</div><div style="font-size: 15px; line-height: 1.6; color: #3A4A6B">Học đúng lộ trình mà thi chưa đạt: học lại miễn phí (theo nội quy từng khóa).</div></div>
 <div style="border: 1px solid #DCE6F8; border-radius: 18px; padding: 24px"><div style="font-size: 17px; font-weight: 700; margin-bottom: 6px; color: #0043D2">Bận vẫn theo kịp</div><div style="font-size: 15px; line-height: 1.6; color: #3A4A6B">MOS Online học bù ở ca khác cùng nội dung; lớp Offline có trợ giảng kèm.</div></div>
