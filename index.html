@@ -647,12 +647,12 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxLHQtSjU9Y2VbpXn
     if(!d.course){f.course.classList.add('err');return showErr('Vui lòng chọn khóa quan tâm.');}
     btn.disabled=true;btn.textContent='Đang gửi...';
     fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify(d)})
-      .then(function(r){return r.json();})
+      .then(function(r){return r.text().then(function(t){try{return JSON.parse(t);}catch(_){var m=/<title>([^<]*)/i.exec(t);throw new Error('DBG:HTTP '+r.status+' '+(m?m[1]:t.slice(0,160)));}});})
       .then(function(res){
         if(!res||!res.ok) throw new Error((res&&res.error)||'Có lỗi, vui lòng thử lại.');
         f.style.display='none';document.getElementById('thanks').style.display='block';
       })
-      .catch(function(err){btn.disabled=false;btn.textContent='Đăng ký tư vấn';showErr((err&&err.message&&err.message.indexOf('Failed')<0)?err.message:'Không gửi được, vui lòng thử lại hoặc gọi 0868 390 700.');});
+      .catch(function(err){btn.disabled=false;btn.textContent='Đăng ký tư vấn';var em=(err&&err.message)||'';if(/debug/.test(location.search)){return showErr('['+em+']');}showErr((em&&em.indexOf('Failed')<0&&em.indexOf('DBG:')!==0)?em:'Không gửi được, vui lòng thử lại hoặc gọi 0868 390 700.');});
   });
 })();
 </script>
