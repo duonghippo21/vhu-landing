@@ -238,6 +238,20 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .vhu-mark{background:#FFC72C;color:#0A2A8A;font-weight:900;font-size:15px;letter-spacing:.5px;padding:5px 12px;border-radius:999px}
 .vhu-hl{display:inline-block;color:#FFC72C;font-size:1.12em;letter-spacing:1px;-webkit-text-stroke:1.5px #0A2A8A;paint-order:stroke fill}
 @media (max-width:640px){.vhu-chip{font-size:13px;padding-right:14px}.vhu-mark{font-size:13px;padding:4px 10px}}
+.fq-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:4px 0 8px}
+.fq-tab{min-height:42px;padding:0 20px;border-radius:999px;border:2px solid #DCE6F8;background:#FFFFFF;color:#0A2A8A;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.fq-tab:hover{border-color:#0043D2}
+.fq-tab[aria-selected="true"]{background:#0043D2;border-color:#0043D2;color:#FFFFFF}
+.fq-list{display:flex;flex-direction:column;gap:12px}
+.fq-item{background:#F3F7FF;border-radius:14px;padding:16px 22px;border:1.5px solid transparent;transition:border-color .2s}
+.fq-item[open]{border-color:#C9D9FF;background:#FFFFFF}
+.fq-item summary{font-size:16.5px;font-weight:700;cursor:pointer;color:#0B1B4D;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:#E3ECFF;color:#0043D2;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.fq-item[open] summary::after{content:"−"}
+.fq-item p{margin:10px 0 0;font-size:15px;line-height:1.7;color:#3A4A6B}
+.fq-item p a,.fq-more a{color:#0043D2;font-weight:700}
+.fq-more{margin:6px 0 0;text-align:center;font-size:15px;color:#5A6785}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -659,10 +673,37 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 
 <!-- FAQ -->
 <section id="faq" style="max-width: 880px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0 0 14px; font-size: 32px; font-weight: 800; color: #0A2A8A; text-align: center">Câu hỏi thường gặp</h2>
-<details style="background: #F3F7FF; border-radius: 14px; padding: 18px 22px"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">Nên học TOEIC hay VSTEP?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #3A4A6B">Với các ngành không chuyên ngữ, VHU chấp nhận TOEIC 450 (Nghe - Đọc) hoặc VSTEP B1. Làm bài test đầu vào để tư vấn viên chọn chứng chỉ bạn đạt nhanh hơn.</p></details>
-<details style="background: #F3F7FF; border-radius: 14px; padding: 18px 22px"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">Mất gốc tiếng Anh có học được không?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #3A4A6B">Được. Khóa lấy gốc 24 buổi giúp bạn lấy lại nền tảng trước khi vào TOEIC hoặc VSTEP B1.</p></details>
-<details style="background: #F3F7FF; border-radius: 14px; padding: 18px 22px"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">Có trả góp học phí không?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #3A4A6B">Học phí đóng theo từng khóa, không áp dụng trả góp. Đăng ký theo nhóm để có mức học phí tốt nhất.</p></details>
+<h2 style="margin: 0; font-size: 32px; font-weight: 800; color: #0A2A8A; text-align: center">Câu hỏi thường gặp</h2>
+<div class="fq-tabs" role="tablist" aria-label="Chủ đề câu hỏi"><button type="button" class="fq-tab" data-cat="chung" aria-selected="true">Chung</button><button type="button" class="fq-tab" data-cat="mos" aria-selected="false">MOS</button><button type="button" class="fq-tab" data-cat="toeic" aria-selected="false">TOEIC</button><button type="button" class="fq-tab" data-cat="vstep" aria-selected="false">VSTEP</button></div>
+<div class="fq-list">
+<details class="fq-item" data-cat="chung"><summary>Nên học TOEIC hay VSTEP?</summary><p>Với các ngành không chuyên ngữ, VHU chấp nhận <b>TOEIC 450</b> (2 kỹ năng Nghe - Đọc, thi tại IIG) hoặc <b>VSTEP B1</b> (đủ 4 kỹ năng Nghe - Nói - Đọc - Viết). Nếu bạn ngại Nói - Viết, TOEIC thường dễ thở hơn; nếu muốn xong nhanh trong 1 khóa thì VSTEP B1 phù hợp. Làm bài test đầu vào để tư vấn viên gợi ý chứng chỉ bạn đạt nhanh nhất.</p></details>
+<details class="fq-item" data-cat="chung"><summary>Mất gốc tiếng Anh có học được không?</summary><p>Được. Khóa lấy gốc 24 buổi giúp bạn lấy lại nền tảng trước khi vào TOEIC Cơ bản 350+ hoặc VSTEP B1. Với VSTEP, bạn mất gốc vẫn theo được vì lớp tập trung vào dạng đề và mẹo làm bài, nhưng cần dành thêm thời gian tự ôn theo hướng dẫn của giáo viên.</p></details>
+<details class="fq-item" data-cat="chung"><summary>Khi nào nên bắt đầu học chứng chỉ?</summary><p>Thời điểm đẹp là <b>năm 2 - đầu năm 3</b>. Đừng để sát năm cuối vì lúc đó phải lo thực tập, khóa luận. Riêng ngoại ngữ cũng không nên thi quá sớm từ năm nhất, vì khi nộp hồ sơ tốt nghiệp trường có thể yêu cầu chứng chỉ còn trong thời gian quy định.</p></details>
+<details class="fq-item" data-cat="chung"><summary>Có trả góp học phí không?</summary><p>Học phí đóng theo từng khóa, không áp dụng trả góp. Đăng ký theo nhóm để có mức học phí tốt nhất.</p></details>
+<details class="fq-item" data-cat="chung"><summary>Đăng ký rồi nhưng bận, có bảo lưu được không?</summary><p>Được. Bạn báo tư vấn viên để làm thủ tục bảo lưu (phí bảo lưu 100.000đ). Điều kiện và thời hạn bảo lưu khác nhau tùy khóa, tư vấn viên sẽ hướng dẫn cụ thể.</p></details>
+<details class="fq-item" data-cat="chung"><summary>Lớp Offline học ở đâu?</summary><p>Gần VHU nhất là 2 cơ sở Tân Phú (100 Khuông Việt và 140 Hoàng Xuân Nhị). Ngoài ra còn cơ sở Quận 10, Quận 12 và Quận 7 - xem bản đồ ở mục <a href="#co-so">Cơ sở</a>.</p></details>
+<details class="fq-item" data-cat="mos" hidden><summary>Học bao lâu thì thi được?</summary><p>Mỗi môn học <b>7 buổi</b> (90 phút/buổi). Học xong môn nào là đăng ký thi môn đó luôn, khoảng 15 ngày trước ngày thi bạn được vào lớp ôn thi. Thông thường khoảng 2 tháng là xong cả Word và Excel.</p></details>
+<details class="fq-item" data-cat="mos" hidden><summary>Thi MOS ở đâu? Có phải tự đăng ký không?</summary><p>Thi trực tiếp tại <b>IIG TP.HCM</b> (Tháp S1 - The Sun Avenue, đường Mai Chí Thọ, TP Thủ Đức). Trung tâm lo toàn bộ hồ sơ đăng ký thi cho bạn, bạn chỉ cần đến thi đúng lịch.</p></details>
+<details class="fq-item" data-cat="mos" hidden><summary>Thi xong bao lâu có chứng chỉ? Chứng chỉ có hạn không?</summary><p>Khoảng <b>2,5 - 3 tháng</b> sau ngày thi sẽ có chứng chỉ, trung tâm gửi email báo bạn đến nhận. Chứng chỉ MOS có thời hạn 5 năm. Nếu bạn cần bằng gấp, báo tư vấn viên để được xếp lịch học - thi phù hợp.</p></details>
+<details class="fq-item" data-cat="mos" hidden><summary>Lỡ vắng buổi học thì sao?</summary><p><b>Online:</b> nội dung thứ 2-4-6 giống thứ 3-5-7, bạn học bù ở ca khác cùng nội dung. <b>Offline:</b> vắng 1 buổi thì báo trợ giảng để được hỗ trợ lại bài; vắng từ 2 buổi trở lên được học bù qua lớp Online.</p></details>
+<details class="fq-item" data-cat="mos" hidden><summary>Dùng Macbook học có được không?</summary><p>Lớp Offline thực hành trên máy của trung tâm nên không lo. Học Online thì máy bạn bắt buộc có Microsoft Office (không dùng bản Office web). Macbook và WPS có một số thao tác khác bản thi, nên note lại các câu khác thao tác và nếu được thì mượn máy Windows để ôn - trợ giảng sẽ hỗ trợ kỹ khi ôn thi.</p></details>
+<details class="fq-item" data-cat="mos" hidden><summary>Không có nhóm thì có được ưu đãi không?</summary><p>Có. Đăng ký cá nhân vẫn có ưu đãi riêng. Nếu đăng ký nhóm, mỗi bạn vẫn được chọn ca học khác nhau tùy lịch rảnh mà vẫn giữ giá nhóm.</p></details>
+<details class="fq-item" data-cat="mos" hidden><summary>Thi không đạt thì sao?</summary><p>Trung tâm cam kết đầu ra khi bạn học đúng lộ trình, tham gia ôn thi và test đạt với trợ giảng. Nếu vẫn chưa đạt, bạn được học lại miễn phí và hỗ trợ một phần chi phí thi lại.</p></details>
+<details class="fq-item" data-cat="mos" hidden><summary>Có được học thử không?</summary><p>Có, bạn được học thử 1 buổi đầu tiên của lớp Online. Cọc trước 100.000đ, được hoàn sau buổi học hoặc trừ vào học phí nếu đăng ký chính thức.</p></details>
+<details class="fq-item" data-cat="toeic" hidden><summary>Test đầu vào TOEIC như thế nào?</summary><p>Bạn đăng ký ca test tại trung tâm (có ca Offline và Online). Phí test 100.000đ, được <b>trừ vào học phí</b> nếu bạn đăng ký học. Điểm có sau 3 - 5 ngày qua email, kèm gợi ý lớp phù hợp: 0-245 lấy gốc · 250-350 Cơ bản · 355-500 Trung cấp. Lưu ý: vắng hoặc dời test trong vòng 24 giờ trước giờ test sẽ mất phí.</p></details>
+<details class="fq-item" data-cat="toeic" hidden><summary>Đã có điểm TOEIC ở nơi khác thì có cần test lại không?</summary><p>Nếu là điểm thi TOEIC chính thức hoặc bài test trên web của IIG trong vòng 2 tháng thì được dùng để xếp lớp. Điểm từ các đề trên mạng hoặc trung tâm khác thì cần test lại, vì cách chấm khác nhau.</p></details>
+<details class="fq-item" data-cat="toeic" hidden><summary>Một lớp TOEIC có bao nhiêu bạn?</summary><p>Khoảng 25 bạn/lớp tùy phòng - đủ để không quá đông và giáo viên vẫn theo sát được từng bạn.</p></details>
+<details class="fq-item" data-cat="toeic" hidden><summary>Vắng buổi thì có được học bù không?</summary><p>Lớp Cơ bản và Trung cấp hỗ trợ xem lại bản ghi buổi học tối đa 2 buổi/khóa. Lớp học theo ca cố định nên không học chéo ca. Có việc đột xuất, bạn liên hệ trợ giảng kèm minh chứng để được xem xét hỗ trợ.</p></details>
+<details class="fq-item" data-cat="toeic" hidden><summary>Cam kết đầu ra TOEIC cần điều kiện gì?</summary><p>Bạn cần đi học và làm bài tập đầy đủ, không nghỉ các buổi test, đúng nội quy lớp và <b>thi chính thức trong vòng 30 ngày</b> sau khi kết thúc khóa. Đủ điều kiện mà chưa đạt thì được học lại miễn phí khóa đó.</p></details>
+<details class="fq-item" data-cat="toeic" hidden><summary>Học xong muốn lên level tiếp theo thì sao?</summary><p>Cuối khóa có test, trợ giảng gửi điểm qua email. Bạn đăng ký khóa tiếp theo và được áp học phí nhóm 6.</p></details>
+<details class="fq-item" data-cat="vstep" hidden><summary>Thi VSTEP B1 gồm những gì? Bao nhiêu điểm thì đạt?</summary><p>Thi đủ 4 kỹ năng, tổng gần 180 phút: Nghe (~40 phút), Đọc (60 phút), Viết (60 phút - 1 email + 1 bài luận) và Nói (10-12 phút). Điểm tính trên thang 10, <b>từ 4.0 trở lên là đạt B1</b>.</p></details>
+<details class="fq-item" data-cat="vstep" hidden><summary>Học VSTEP B1 có cần test đầu vào không?</summary><p>Không bắt buộc. Lớp B1 phù hợp với nhiều trình độ, giáo viên hướng dẫn chi tiết cách làm từng dạng bài theo đúng cấu trúc đề.</p></details>
+<details class="fq-item" data-cat="vstep" hidden><summary>Thi VSTEP ở đâu? Trung tâm có đăng ký thi giúp không?</summary><p>Bạn tự đăng ký thi tại các trường được Bộ GD&ĐT cấp phép như <b>HUIT</b> (Tân Phú, gần VHU), VLU, HUB, HCMUE, SGU - giáo viên/trợ giảng sẽ hướng dẫn cách đăng ký. Đăng ký xong, bạn báo ngày thi để trung tâm sắp lịch ôn và test sát ngày thi.</p></details>
+<details class="fq-item" data-cat="vstep" hidden><summary>Chứng chỉ VSTEP có thời hạn bao lâu?</summary><p>Chứng chỉ không ghi thời hạn, nhưng khi xét tốt nghiệp trường thường chỉ nhận chứng chỉ còn trong khoảng 2 năm (tùy quy định từng đợt). Vì vậy nên thi vào khoảng năm 2 - năm 3, không nên thi quá sớm.</p></details>
+<details class="fq-item" data-cat="vstep" hidden><summary>Phần Nói và Viết học như thế nào?</summary><p>Trên lớp, giáo viên gọi tên ngẫu nhiên để bạn trả lời trực tiếp. Bài tập về nhà có hạn nộp sau mỗi buổi: Nói ghi âm gửi giáo viên, Viết làm trên Google Docs và được sửa bài. Trước kỳ thi có thêm 3-5 buổi ôn Viết - Nói qua Google Meet.</p></details>
+<details class="fq-item" data-cat="vstep" hidden><summary>Tài liệu học có phải mua không?</summary><p>Không cần mua. Lớp Online nhận tài liệu dạng file (in ra hoặc ghi chú trực tiếp), lớp Offline được phát tài liệu tại lớp.</p></details>
+</div>
+<p class="fq-more">Chưa thấy câu hỏi của bạn? <a href="https://zalo.me/0868390700" target="_blank" rel="noopener">Nhắn Zalo</a> hoặc <a href="#dang-ky">để lại thông tin</a>, tư vấn viên trả lời trong giờ hành chính.</p>
 </section>
 
 <!-- FORM -->
@@ -939,6 +980,14 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPCttve1d7KpBKV9
     }
   })();
 
+  // Lọc câu hỏi thường gặp theo chủ đề
+  (function(){
+    var tabs=[].slice.call(document.querySelectorAll('.fq-tab'));
+    tabs.forEach(function(t){t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+      [].forEach.call(document.querySelectorAll('.fq-item'),function(d){d.hidden=d.dataset.cat!==t.dataset.cat;d.open=false;});
+    });});
+  })();
   // Carousel cảm nhận học viên
   (function(){
     var tr=document.getElementById('tmTrack'),dots=document.getElementById('tmDots'); if(!tr) return;
