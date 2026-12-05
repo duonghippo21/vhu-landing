@@ -93,7 +93,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .or-box{flex:1;min-width:0;background:#FFFFFF;color:#0A2A8A;border:0;box-shadow:0 6px 18px rgba(5,20,80,.25);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
 .or-mid{flex:0 0 64px;position:relative;display:flex;align-items:center;justify-content:center}
 .or-mid::before{content:"";position:absolute;top:8px;bottom:8px;left:50%;border-left:2px dashed rgba(255,255,255,.45)}
-.or-mid span{position:relative;background:#FFC72C;color:#0B1B4D;font-size:12px;font-weight:800;padding:8px 9px;border-radius:999px;box-shadow:0 0 0 4px #0043D2}
+.or-mid span{position:relative;min-width:20px;text-align:center;background:#FFC72C;color:#0B1B4D;font-size:12px;font-weight:800;padding:8px 9px;border-radius:999px;box-shadow:0 0 0 4px #0043D2}
 @media (max-width:640px){.or-row{flex-direction:column}.or-mid{flex-basis:44px}.or-mid::before{top:50%;bottom:auto;left:16px;right:16px;border-left:0;border-top:2px dashed rgba(255,255,255,.45)}}
 /* Thẻ khóa học nổi lên khi rê chuột */
 #khoa-hoc div[style*="grid-template-columns"]>div{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s,opacity .35s,filter .35s;will-change:transform}
@@ -280,9 +280,12 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
 <div style="background: #0043D2; color: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 700; color: #FFC72C">TIN HỌC</div>
-<div style="font-size: 24px; font-weight: 800">MOS Word + Excel</div>
-<div style="font-size: 30px; font-weight: 800">700/1000</div>
+<div style="font-size: 13px; font-weight: 700; color: #FFC72C">TIN HỌC – CẦN ĐỦ CẢ 2 MÔN</div>
+<div class="or-row">
+<div class="or-box"><div style="font-size: 13px; font-weight: 700; color: #5A6785">Môn 1</div><div style="font-size: 24px; font-weight: 800">MOS Word</div><div style="font-size: 30px; font-weight: 800; color: #0043D2">700</div><div style="font-size: 14px; color: #3A4A6B">trên thang 1000 điểm</div></div>
+<div class="or-mid" aria-hidden="true"><span>VÀ</span></div>
+<div class="or-box"><div style="font-size: 13px; font-weight: 700; color: #5A6785">Môn 2</div><div style="font-size: 24px; font-weight: 800">MOS Excel</div><div style="font-size: 30px; font-weight: 800; color: #0043D2">700</div><div style="font-size: 14px; color: #3A4A6B">trên thang 1000 điểm</div></div>
+</div>
 <div style="font-size: 14px; color: #DCE6FF">Áp dụng mọi ngành, trừ ngành Công nghệ thông tin.</div>
 </div>
 <div style="background: #0043D2; color: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
