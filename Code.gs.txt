@@ -9,7 +9,7 @@
 // ====== CẤU HÌNH ======
 const SHEET_ID   = '1jFfuDvIi2UQWVz5Z2okrudjm9OUz2SBK8tZ25f4qMTE'; // Sheet nhận data
 const SHEET_NAME = 'Đăng ký';                                       // Tên tab nhận data
-const NOTIFY_EMAILS = '';   // Email nhận thông báo khi có đăng ký mới, cách nhau dấu phẩy. Để trống = tắt.
+const NOTIFY_EMAILS = 'duongmos21@gmail.com';   // Email nhận thông báo khi có đăng ký mới, cách nhau dấu phẩy. Để trống = tắt.
 const DUP_WINDOW_HOURS = 72; // Cùng SĐT đăng ký lại trong X giờ thì đánh dấu "Trùng"
 
 const HEADERS = ['Thời gian', 'Họ và tên', 'SĐT / Zalo', 'Khoa – Năm', 'Khóa quan tâm',
