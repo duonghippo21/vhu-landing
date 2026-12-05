@@ -817,13 +817,14 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2IUNVkxWBPm7fq_
       fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q+', Hồ Chí Minh')+'&lat=10.78&lon=106.68&limit=5&bbox=106.35,10.35,107.05,11.2')
         .then(function(r){return r.json();})
         .then(function(d){
-          var f=(d.features||[]).filter(function(x){return x.geometry&&x.geometry.coordinates;});
+          var rank={house:0,street:1};var f=(d.features||[]).filter(function(x){return x.geometry&&x.geometry.coordinates;}).sort(function(a,b){return (rank[a.properties.type]!=null?rank[a.properties.type]:2)-(rank[b.properties.type]!=null?rank[b.properties.type]:2);});
           if(!f.length){msg('Chưa tìm thấy địa chỉ này. Thử ghi rõ hơn, ví dụ: "120 Lạc Long Quân, Tân Bình" hoặc bấm "Dùng vị trí hiện tại".',true);return;}
           res.hidden=true;sug.innerHTML='';
           f.forEach(function(x){
             var pr=x.properties,c=x.geometry.coordinates;
-            var name=[pr.housenumber,pr.name||pr.street].filter(Boolean).join(' ');
-            var sub=[pr.street&&pr.name?pr.street:'',pr.locality,pr.district,pr.city].filter(Boolean).join(', ');
+            var addr=[pr.housenumber,pr.street].filter(Boolean).join(' ');
+            var name=pr.name||addr;
+            var sub=[pr.name?addr:'',pr.locality,pr.district].filter(Boolean).join(', ').replace(/Ho Chi Minh City/g,'TP.HCM');
             var li=document.createElement('li');li.tabIndex=0;li.innerHTML=esc(name||sub)+'<small>'+esc(sub)+'</small>';
             function go(){sug.hidden=true;inp.value=name||sub;locate([c[1],c[0]],name||'Địa chỉ của bạn');}
             li.addEventListener('click',go);li.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();go();}});
