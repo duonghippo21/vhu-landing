@@ -59,12 +59,12 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 
 .cs-track{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;border-radius:20px}
 .cs-track::-webkit-scrollbar{display:none}
-.cs-card{flex:0 0 270px;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(10,42,138,.12);background:#FFFFFF;display:flex;flex-direction:column;border:2px solid #DCE6F8}
+.cs-card{flex:0 0 360px;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(10,42,138,.12);background:#FFFFFF;display:flex;flex-direction:column;border:2px solid #DCE6F8}
 .cs-card.hot{border-color:#0043D2;box-shadow:0 10px 28px rgba(0,67,210,.28)}
 .cs-track{padding:6px 2px 14px}
 .cs-card img{display:block;width:100%;height:auto;transition:transform .4s}
 .cs-card:hover img{transform:scale(1.04)}
-.cs-card>img{aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
+.cs-card>img{aspect-ratio:1/1;object-fit:cover}
 .cs-map:hover span,.cs-map:focus-visible span{text-decoration:underline}
 .cs-hint{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0043D2}
 .cs-card.hot .cs-hint{color:#FFC72C}
@@ -76,7 +76,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 @media (prefers-reduced-motion:reduce){.cs-badge{animation:none}}
 .cs-nav{width:44px;height:44px;border-radius:50%;border:2px solid #0043D2;background:#FFFFFF;color:#0043D2;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cs-nav:hover{background:#0043D2;color:#FFFFFF}
-@media (max-width:640px){.cs-card{flex-basis:66vw}}
+@media (max-width:640px){.cs-card{flex-basis:78vw}}
 
 .vd-track[hidden]{display:none}
 .vd-tab{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#FFFFFF;font:inherit;font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -178,7 +178,6 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 
 /* ===== Tinh chỉnh riêng cho điện thoại ===== */
 .swipe-hint{display:none}
-.cs-card figcaption>div{padding:12px 14px 14px !important;gap:6px !important}.cs-card .cs-map{font-size:13px !important}.cs-card figcaption span[style*="font-size: 22px"]{font-size:17px !important}
 .vm-find{display:flex;flex-direction:column;gap:6px;background:#F3F7FF;border-radius:14px;padding:10px 12px;margin:0 0 2px}
 .vm-find label{font-size:12px;font-weight:700;color:#0A2A8A}
 .vm-find-row{display:flex;gap:8px}
