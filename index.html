@@ -789,7 +789,7 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2IUNVkxWBPm7fq_
       map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
       Object.keys(V).forEach(function(k){vm[k]=dot(V[k],'vhu');});
-      Object.keys(M).forEach(function(k){if(k!=='tp2')mm[k]=dot(M[k],'mh');});
+      Object.keys(M).forEach(function(k){mm[k]=dot(M[k],'mh');});
       Object.keys(PAIR).forEach(function(k){
         var ln=L.polyline(R[k],{color:'#0043D2',weight:4,opacity:.35,dashArray:k==='bc'?'8 8':null}).addTo(map);
         ln.bindTooltip(PAIR[k][2],{direction:'center',className:'vm-km-tip'});
@@ -856,7 +856,7 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2IUNVkxWBPm7fq_
           rs.sort(function(a,b){return a.km-b.km;});var best=rs[0],m=M[best.k];
           meLine=L.polyline(best.geo||[[pt[0],pt[1]],[m[0],m[1]]],{color:'#22A06B',weight:6,opacity:.95,dashArray:best.geo?null:'8 8'}).addTo(map);
           meLine.bindTooltip(fmt(best.km)+' km',{permanent:true,direction:'center',className:'vm-km-tip me'});
-          var mk=mm[best.k]||mm.tp; mk.openTooltip();
+          mm[best.k].openTooltip();
           map.flyToBounds(meLine.getBounds().pad(.35),{duration:.8,maxZoom:16});
           if(window.innerWidth<860)el.scrollIntoView({behavior:'smooth',block:'center'});
           var dir='https://www.google.com/maps/dir/?api=1&origin='+pt[0]+','+pt[1]+'&destination='+m[0]+','+m[1]+'&travelmode=two-wheeler';
