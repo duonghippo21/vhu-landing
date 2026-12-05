@@ -232,6 +232,11 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 
 /* ===== Tinh chỉnh riêng cho điện thoại ===== */
 .swipe-hint{display:none}
+.vhu-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#0A2A8A;color:#FFFFFF;font-weight:700;font-size:15px;padding:6px 18px 6px 6px;border-radius:999px;box-shadow:0 8px 20px rgba(10,42,138,.22)}
+.vhu-mark{background:#FFC72C;color:#0A2A8A;font-weight:900;font-size:15px;letter-spacing:.5px;padding:5px 12px;border-radius:999px}
+.vhu-hl{position:relative;display:inline-block;color:#0A2A8A;padding:0 14px;margin-left:2px;z-index:0;font-size:1.12em;letter-spacing:1px}
+.vhu-hl::before{content:"";position:absolute;inset:8% -2px 4%;background:#FFC72C;border-radius:14px;transform:rotate(-2.5deg);z-index:-1;box-shadow:0 8px 18px rgba(255,199,44,.45)}
+@media (max-width:640px){.vhu-chip{font-size:13px;padding-right:14px}.vhu-mark{font-size:13px;padding:4px 10px}}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -405,9 +410,9 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <section class="gridbg">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <div style="flex: 1 1 min(500px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<div style="align-self: flex-start; background: #FFC72C; color: #0B1B4D; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px">Dành riêng cho sinh viên Đại học Văn Hiến (VHU)</div>
-<h1 style="margin: 0; font-size: 46px; line-height: 1.18; font-weight: 800; color: #0A2A8A">Lấy chứng chỉ<br><span class="h1-certs" style="color: #0043D2; white-space: nowrap">MOS · TOEIC · VSTEP</span><br>ngay gần trường</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A4A6B">Lộ trình thiết kế đúng chuẩn đầu ra VHU: <b>MOS Word + Excel 700</b>, <b>TOEIC 450</b> hoặc <b>VSTEP B1</b>. Cơ sở Tân Phú cách trường vài phút, học Online hoặc Offline.</p>
+<div class="vhu-chip"><span class="vhu-mark">VHU</span>Dành riêng cho sinh viên Đại học Văn Hiến</div>
+<h1 style="margin: 0; font-size: 46px; line-height: 1.2; font-weight: 800; color: #0A2A8A">Sinh viên <span class="vhu-hl">VHU</span><br>lấy chứng chỉ<br><span class="h1-certs" style="color: #0043D2; white-space: nowrap">MOS · TOEIC · VSTEP</span><br>ngay gần trường</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A4A6B">Lộ trình thiết kế đúng <b style="color:#0A2A8A;background:#FFF1C2;padding:0 4px;border-radius:4px">chuẩn đầu ra VHU</b>: <b>MOS Word + Excel 700</b>, <b>TOEIC 450</b> hoặc <b>VSTEP B1</b>. Cơ sở Tân Phú cách trường vài phút, học Online hoặc Offline.</p>
 <div class="hero-cta" style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#dang-ky" style="background: #0043D2; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 999px">Đăng ký test đầu vào</a>
 <a href="#khoa-hoc" style="background: #FFFFFF; border: 2px solid #0043D2; color: #0043D2; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: 999px">Xem học phí</a>
