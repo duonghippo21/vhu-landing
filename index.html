@@ -178,9 +178,12 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 
 /* ===== Tinh chỉnh riêng cho điện thoại ===== */
 .swipe-hint{display:none}
-.lf{position:relative;min-width:0;flex:1 1 min(380px,100%);max-width:480px;background:#FFFFFF;border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;box-shadow:0 30px 60px rgba(3,20,90,.35);margin:0;border:0}
-.lf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.lf-title{font-size:21px;font-weight:800;color:#0A2A8A}
+.lf{position:relative;min-width:0;flex:1 1 min(380px,100%);max-width:480px;background:#FFFFFF;border-radius:24px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;box-shadow:0 30px 60px rgba(3,20,90,.35);margin:0;border:0}
+.lf-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lf-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lf .fl{gap:5px;font-size:13px}
+.lf .fl input{height:42px;font-size:15px}
+.lf-title{font-size:20px;font-weight:800;color:#0A2A8A}
 .lf-sub{font-size:13px;color:#5A6785;margin-top:2px}
 .lf-time{flex:none;background:#E3ECFF;color:#0043D2;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px}
 .lf-ic .ic{position:relative;display:block}
@@ -188,26 +191,22 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .lf-ic .ic input{padding-left:42px !important}
 .lf-ic .ic:focus-within svg{stroke:#0043D2}
 .lf-group{border:0;margin:0;padding:0;min-width:0}
-.lf-group legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:700;color:#0B1B4D}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lf-group legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:700;color:#0B1B4D}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip,.seg label{position:relative;cursor:pointer}
 .chip input,.seg input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:flex;flex-direction:column;gap:1px;border:2px solid #DCE6F8;border-radius:14px;padding:9px 12px;font-size:12px;color:#5A6785;transition:all .2s;background:#FFFFFF}
-.chip span b{font-size:15px;color:#0A2A8A}
-.chip-wide{grid-column:1/-1}
-.chip-wide span{flex-direction:row;align-items:baseline;gap:8px}
+.chip span{display:block;border:2px solid #DCE6F8;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;color:#0A2A8A;transition:all .2s;background:#FFFFFF;white-space:nowrap}
 .chip:hover span{border-color:#9DB6F0}
-.chip input:checked+span{border-color:#0043D2;background:#0043D2;color:#DCE6FF;box-shadow:0 8px 18px rgba(0,67,210,.28);transform:translateY(-1px)}
-.chip input:checked+span b{color:#FFFFFF}
+.chip input:checked+span{border-color:#0043D2;background:#0043D2;color:#FFFFFF;box-shadow:0 6px 14px rgba(0,67,210,.25)}
 .chip input:focus-visible+span,.seg input:focus-visible+span{outline:3px solid #FFC72C;outline-offset:2px}
 .lf-group.err .chip span{border-color:#F4B4AE}
 .seg{display:flex;background:#F3F7FF;border-radius:999px;padding:4px;gap:4px}
 .seg label{flex:1}
-.seg span{display:block;text-align:center;padding:9px 6px;border-radius:999px;font-size:13px;font-weight:700;color:#3A4A6B;transition:all .2s;white-space:nowrap}
+.seg span{display:block;text-align:center;padding:7px 6px;border-radius:999px;font-size:13px;font-weight:700;color:#3A4A6B;transition:all .2s;white-space:nowrap}
 .seg input:checked+span{background:#FFFFFF;color:#0043D2;box-shadow:0 2px 8px rgba(10,42,138,.15)}
-.lf-btn{position:relative;overflow:hidden;height:54px;border:0;border-radius:999px;background:#FFC72C;color:#0B1B4D;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 0 #E0A800;transition:transform .12s,box-shadow .12s}
+.lf-btn{position:relative;overflow:hidden;height:48px;margin-top:2px;border:0;border-radius:999px;background:#FFC72C;color:#0B1B4D;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 5px 0 #E0A800;transition:transform .12s,box-shadow .12s}
 .lf-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:lfShine 3.2s ease-in-out infinite}
-.lf-btn:active{transform:translateY(4px);box-shadow:0 4px 0 #E0A800}
+.lf-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #E0A800}
 .lf-btn:disabled::after{display:none}
 @keyframes lfShine{0%,60%{left:-60%}100%{left:130%}}
 .lf-trust{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#5A6785}
@@ -216,7 +215,8 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .dk-perks li{position:relative;padding-left:34px;font-size:16px;font-weight:600;color:#FFFFFF}
 .dk-perks li::before{content:"✓";position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:#FFC72C;color:#0B1B4D;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){.lf-btn::after{animation:none;display:none}}
-@media (max-width:640px){.lf{padding:22px}.seg span{font-size:12px}}
+@media (max-width:640px){.lf{padding:20px 18px 18px}.seg span{font-size:12px}.chip span{font-size:13px;padding:6px 11px}}
+@media (max-width:480px){.lf-2{grid-template-columns:1fr}}
 
 @media (min-width:1000px){.dk-title{white-space:nowrap;font-size:clamp(26px,2.5vw,34px) !important}}
 .see-more{text-align:center;font-size:14px;font-weight:700;color:#0043D2;text-decoration:none;margin-top:-6px}.see-more:hover{text-decoration:underline}
@@ -534,17 +534,17 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <ul class="dk-perks"><li>Kiểm tra trình độ miễn phí</li><li>Lộ trình đúng chuẩn đầu ra VHU</li><li>Gợi ý lịch học Online hoặc gần trường</li></ul>
 </div>
 <form id="leadForm" class="lf" novalidate>
-<div class="lf-head"><div><div class="lf-title">Đăng ký nhận tư vấn</div><div class="lf-sub">Miễn phí · tư vấn viên gọi lại trong giờ hành chính</div></div><span class="lf-time">⏱ 30 giây</span></div>
-<label class="fl lf-ic">Họ và tên<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required></span></label>
-<label class="fl lf-ic">Số điện thoại / Zalo<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xx xxx xxx" required></span></label>
+<div class="lf-head"><div><div class="lf-title">Đăng ký nhận tư vấn</div></div><span class="lf-time">⏱ 30 giây</span></div>
+<div class="lf-2"><label class="fl lf-ic">Họ và tên<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required></span></label>
+<label class="fl lf-ic">Số điện thoại / Zalo<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xx xxx xxx" required></span></label></div>
 <label class="fl lf-ic">Khoa - Năm học<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><input name="major" type="text" placeholder="VD: QTKD - năm 3"></span></label>
 <fieldset class="lf-group" id="courseGroup"><legend>Bạn quan tâm khóa nào?</legend>
 <div class="chips">
-<label class="chip"><input type="radio" name="course" value="MOS Word + Excel"><span><b>MOS</b>Word + Excel</span></label>
-<label class="chip"><input type="radio" name="course" value="TOEIC 450"><span><b>TOEIC</b>Mục tiêu 450</span></label>
-<label class="chip"><input type="radio" name="course" value="VSTEP B1"><span><b>VSTEP</b>Bậc B1</span></label>
-<label class="chip"><input type="radio" name="course" value="Khóa lấy gốc"><span><b>Lấy gốc</b>Tiếng Anh</span></label>
-<label class="chip chip-wide"><input type="radio" name="course" value="Chưa biết, cần tư vấn"><span><b>Chưa biết</b>Cần tư vấn chọn khóa</span></label>
+<label class="chip"><input type="radio" name="course" value="MOS Word + Excel"><span>MOS</span></label>
+<label class="chip"><input type="radio" name="course" value="TOEIC 450"><span>TOEIC</span></label>
+<label class="chip"><input type="radio" name="course" value="VSTEP B1"><span>VSTEP</span></label>
+<label class="chip"><input type="radio" name="course" value="Khóa lấy gốc"><span>Lấy gốc</span></label>
+<label class="chip"><input type="radio" name="course" value="Chưa biết, cần tư vấn"><span>Chưa biết, cần tư vấn</span></label>
 </div></fieldset>
 <fieldset class="lf-group"><legend>Hình thức học</legend>
 <div class="seg">
