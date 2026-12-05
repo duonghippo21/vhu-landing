@@ -178,6 +178,26 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 
 /* ===== Tinh chỉnh riêng cho điện thoại ===== */
 .swipe-hint{display:none}
+.vm-find{display:flex;flex-direction:column;gap:8px;background:#F3F7FF;border-radius:16px;padding:14px;margin:2px 0 4px}
+.vm-find label{font-size:13px;font-weight:700;color:#0A2A8A}
+.vm-find-row{display:flex;gap:8px}
+.vm-find-row input{flex:1;min-width:0;height:44px;border:1px solid #C9D5EC;border-radius:12px;padding:0 12px;font:inherit;font-size:15px;color:#0B1B4D;background:#fff}
+.vm-find-row input:focus{outline:2px solid #0043D2;outline-offset:1px;border-color:#0043D2}
+.vm-find-row button{flex:none;height:44px;padding:0 18px;border:0;border-radius:12px;background:#0043D2;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.vm-geo{align-self:flex-start;display:flex;align-items:center;gap:6px;border:0;background:none;padding:2px 0;font:inherit;font-size:13px;font-weight:700;color:#0043D2;cursor:pointer}
+.vm-geo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.vm-sug{list-style:none;margin:0;padding:4px;background:#fff;border:1px solid #DCE6F8;border-radius:12px;max-height:220px;overflow:auto}
+.vm-sug li{padding:9px 10px;border-radius:8px;font-size:14px;color:#0B1B4D;cursor:pointer;line-height:1.35}
+.vm-sug li small{display:block;color:#5A6785;font-size:12px}
+.vm-sug li:hover,.vm-sug li:focus{background:#F3F7FF;outline:none}
+.vm-res{background:#fff;border:2px solid #22A06B;border-radius:14px;padding:12px 14px;font-size:14px;color:#0B1B4D;line-height:1.5}
+.vm-res b.km{display:inline-block;background:#22A06B;color:#fff;border-radius:999px;padding:1px 10px;margin:0 2px}
+.vm-res a{display:inline-block;margin-top:6px;font-weight:800;color:#0043D2}
+.vm-res.err{border-color:#F4B4AE;color:#B42318}
+.vm-dot.me{width:18px;height:18px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 6px rgba(34,160,107,.25),0 2px 6px rgba(0,0,0,.35)}
+.vm-lbl.me{background:#22A06B !important}.vm-lbl.me::before{border-top-color:#22A06B !important}
+.vm-km-tip.me{background:#22A06B !important;color:#fff !important}
+
 .vm{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;background:#FFFFFF;border:1px solid #DCE6F8;border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(10,42,138,.08)}
 .vm-side{display:flex;flex-direction:column;gap:10px}
 .vm-title{font-size:20px;font-weight:800;color:#0A2A8A;line-height:1.3}
@@ -206,7 +226,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .vm-lbl.mh{background:#0043D2 !important}.vm-lbl.mh::before{border-top-color:#0043D2 !important}
 .vm-km-tip{background:#FFC72C !important;color:#0B1B4D !important;border:0 !important;border-radius:999px !important;font:800 13px Inter,sans-serif !important;padding:4px 10px !important;box-shadow:0 4px 10px rgba(0,0,0,.18) !important}
 .vm-km-tip::before{display:none}
-@media (max-width:860px){.vm{grid-template-columns:minmax(0,1fr);padding:14px}.vm-map-wrap{min-height:360px;order:-1}}
+@media (max-width:860px){.vm{grid-template-columns:minmax(0,1fr);padding:14px}.vm-map-wrap{min-height:360px}}
 
 .lf{position:relative;min-width:0;flex:1 1 min(380px,100%);max-width:480px;background:#FFFFFF;border-radius:24px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;box-shadow:0 30px 60px rgba(3,20,90,.35);margin:0;border:0}
 .lf-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -546,6 +566,13 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <div class="vm">
 <div class="vm-side">
 <div class="vm-title">Mini Hippo cách cơ sở VHU của bạn bao xa?</div>
+<form class="vm-find" id="vmFind" autocomplete="off">
+<label for="vmAddr">Nhập địa chỉ nhà/trọ của bạn để xem cơ sở Mini Hippo gần nhất</label>
+<div class="vm-find-row"><input id="vmAddr" type="text" placeholder="VD: 120 Lạc Long Quân, Tân Bình"><button type="submit">Tìm</button></div>
+<button type="button" class="vm-geo" id="vmGeo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Dùng vị trí hiện tại của tôi</button>
+<ul class="vm-sug" id="vmSug" hidden></ul>
+<div class="vm-res" id="vmRes" hidden></div>
+</form>
 <div class="vm-legend"><span><i class="lg-vhu"></i>Cơ sở VHU</span><span><i class="lg-mh"></i>Mini Hippo</span></div>
 <button type="button" class="vm-item on" data-pair="tp"><span class="vm-km">0,9<small>km</small></span><span class="vm-txt"><b>VHU Tân Phú</b><small>613 Âu Cơ → Mini Hippo 100 Khuông Việt</small></span></button>
 <button type="button" class="vm-item" data-pair="q10"><span class="vm-km">1,0<small>km</small></span><span class="vm-txt"><b>VHU Quận 10 (MyU Campus)</b><small>665 Điện Biên Phủ → Mini Hippo 9/8 Hoàng Dư Khương</small></span></button>
@@ -727,47 +754,115 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2IUNVkxWBPm7fq_
     var el=document.getElementById('vhuMap'); if(!el) return;
     var R={"tp":[[10.78452,106.64205],[10.78456,106.64217],[10.78412,106.64231],[10.78402,106.64234],[10.78401,106.64235],[10.78396,106.64237],[10.78364,106.64247],[10.78359,106.64249],[10.78333,106.64257],[10.78281,106.64273],[10.78279,106.64274],[10.78261,106.64281],[10.78244,106.64287],[10.78226,106.64294],[10.78223,106.64295],[10.78175,106.64317],[10.78173,106.64318],[10.78146,106.6433],[10.78144,106.64332],[10.78139,106.64334],[10.78136,106.64329],[10.78125,106.6431],[10.7812,106.64301],[10.7811,106.64282],[10.78107,106.64278],[10.78104,106.64273],[10.781,106.64268],[10.78096,106.64264],[10.7809,106.6426],[10.78084,106.64257],[10.78056,106.64241],[10.78053,106.64239],[10.78044,106.64235],[10.78035,106.64231],[10.78027,106.64227],[10.78023,106.64226],[10.7802,106.64224],[10.78016,106.64223],[10.78012,106.64222],[10.78008,106.64222],[10.77986,106.64218],[10.77957,106.64212],[10.77952,106.6421],[10.77888,106.64187],[10.77851,106.64173],[10.77843,106.6417],[10.77837,106.64167],[10.77799,106.64153],[10.77794,106.6415],[10.77771,106.64141],[10.77739,106.64129]],"q10":[[10.76802,106.67504],[10.76763,106.6748],[10.76763,106.67478],[10.76768,106.67463],[10.76774,106.67462],[10.76779,106.6746],[10.76784,106.67456],[10.76788,106.67452],[10.76791,106.67447],[10.76792,106.67442],[10.76792,106.67438],[10.76797,106.67436],[10.76834,106.67422],[10.76843,106.67419],[10.76885,106.67402],[10.76916,106.6739],[10.76945,106.67379],[10.76978,106.67366],[10.77013,106.67352],[10.77027,106.67346],[10.77065,106.67332],[10.77079,106.67326],[10.77086,106.67321],[10.7709,106.67316],[10.77097,106.67306],[10.77106,106.673],[10.77202,106.6725],[10.77222,106.6724],[10.77244,106.67227],[10.77253,106.67222],[10.77304,106.67199],[10.77352,106.67176],[10.77365,106.67163],[10.77411,106.67181],[10.77425,106.67187],[10.77446,106.67191],[10.77509,106.67193],[10.7753,106.67195],[10.77538,106.67195],[10.7754,106.67168]],"q12":[[10.86124,106.67557],[10.86124,106.67534],[10.86165,106.67536],[10.86172,106.67537],[10.86172,106.67575],[10.86166,106.67704],[10.86164,106.67736],[10.86155,106.67843],[10.86151,106.67896],[10.8615,106.67908],[10.86146,106.67951],[10.86143,106.67995],[10.86139,106.68039],[10.86136,106.68079],[10.86134,106.68112],[10.86115,106.68389],[10.86113,106.68427],[10.86101,106.68629],[10.86086,106.68873],[10.86084,106.68901],[10.86068,106.6916],[10.86067,106.69176],[10.86067,106.69189],[10.86064,106.69245],[10.86047,106.69514],[10.86045,106.69529],[10.86042,106.69574],[10.86035,106.69642],[10.86024,106.69741],[10.8601,106.6985],[10.86008,106.69862],[10.85985,106.69867],[10.85967,106.69871],[10.85902,106.69884]],"bc":[[10.70946,106.64332],[10.72232,106.65969],[10.72483,106.66407],[10.7265,106.6684],[10.72761,106.67364],[10.72823,106.70051],[10.73396,106.69992],[10.74043,106.70099],[10.74125,106.69608],[10.74782,106.69572],[10.74808,106.69634]]};
     var V={tp:[10.78462,106.64202,'VHU Tân Phú'],q10:[10.76807,106.67495,'VHU Quận 10'],q12:[10.86106,106.67556,'VHU Quận 12'],bc:[10.70877,106.64388,'VHU Bình Chánh']};
-    var M={tp:[10.77744,106.64116,'Mini Hippo Tân Phú'],q10:[10.77544,106.67168,'Mini Hippo Quận 10'],q12:[10.85901,106.69879,'Mini Hippo Quận 12'],q7:[10.74808,106.69638,'Mini Hippo Quận 7']};
+    var M={tp:[10.77744,106.64116,'Mini Hippo Tân Phú','100 Khuông Việt, Tân Phú'],tp2:[10.77696,106.64174,'Mini Hippo Tân Phú 2','140 Hoàng Xuân Nhị, Tân Phú'],q10:[10.77544,106.67168,'Mini Hippo Quận 10','9/8 Hoàng Dư Khương, Quận 10'],q12:[10.85901,106.69879,'Mini Hippo Quận 12','89 Võ Thị Liễu, Quận 12'],q7:[10.74808,106.69638,'Mini Hippo Quận 7','861/72/11/23 Trần Xuân Soạn, Quận 7']};
     var PAIR={tp:['tp','tp','0,9 km'],q10:['q10','q10','1,0 km'],q12:['q12','q12','2,7 km'],bc:['bc','q7','9,6 km']};
-    function load(cb){
+    var map,vm={},mm={},lines={},me=null,meLine=null,ready=false,queue=[];
+    function whenReady(fn){if(ready)fn();else{queue.push(fn);start();}}
+    var started=false;
+    function start(){
+      if(started)return;started=true;
       var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l);
-      var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=cb;document.head.appendChild(s);
+      var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=init;document.head.appendChild(sc);
+    }
+    function dot(p,cls){
+      var m=L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="vm-dot '+cls+'"></div>',iconSize:[0,0]})}).addTo(map);
+      m.bindTooltip(p[2],{direction:'top',offset:[0,-10],className:'vm-lbl '+cls});
+      return m;
+    }
+    function clearAll(){
+      Object.keys(lines).forEach(function(x){lines[x].closeTooltip();});
+      Object.keys(vm).forEach(function(x){vm[x].closeTooltip();});Object.keys(mm).forEach(function(x){mm[x].closeTooltip();});
+    }
+    var items=[].slice.call(document.querySelectorAll('.vm-item'));
+    function pick(k,fit){
+      if(meLine){map.removeLayer(meLine);meLine=null;} if(me){map.removeLayer(me);me=null;}
+      items.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pair')===k);});
+      clearAll();
+      Object.keys(lines).forEach(function(x){lines[x].setStyle({opacity:x===k?.95:.3,weight:x===k?6:4});});
+      var p=PAIR[k];lines[k].bringToFront();
+      function show(){vm[k].openTooltip();mm[p[1]].openTooltip();lines[k].openTooltip(R[k][Math.floor(R[k].length/2)]);}
+      if(fit===false){show();return;}
+      map.once('moveend',show);
+      map.flyToBounds(L.latLngBounds([[V[k][0],V[k][1]],[M[p[1]][0],M[p[1]][1]]]).pad(.5),{duration:.8,maxZoom:16});
     }
     function init(){
-      var map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
+      map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-      function dot(p,cls){
-        var m=L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="vm-dot '+cls+'"></div>',iconSize:[0,0]})}).addTo(map);
-        m.bindTooltip(p[2],{direction:'top',offset:[0,-10],className:'vm-lbl '+cls});
-        return m;
-      }
-      var vm={},mm={};
       Object.keys(V).forEach(function(k){vm[k]=dot(V[k],'vhu');});
-      Object.keys(M).forEach(function(k){mm[k]=dot(M[k],'mh');});
-      var lines={};
+      Object.keys(M).forEach(function(k){if(k!=='tp2')mm[k]=dot(M[k],'mh');});
       Object.keys(PAIR).forEach(function(k){
         var ln=L.polyline(R[k],{color:'#0043D2',weight:4,opacity:.35,dashArray:k==='bc'?'8 8':null}).addTo(map);
         ln.bindTooltip(PAIR[k][2],{direction:'center',className:'vm-km-tip'});
         ln.on('click',function(){pick(k);});
         lines[k]=ln;
       });
-      var items=[].slice.call(document.querySelectorAll('.vm-item'));
-      function pick(k,fit){
-        items.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pair')===k);});
-        Object.keys(lines).forEach(function(x){lines[x].setStyle({opacity:x===k?.95:.3,weight:x===k?6:4});lines[x].closeTooltip();});
-        Object.keys(vm).forEach(function(x){vm[x].closeTooltip();});Object.keys(mm).forEach(function(x){mm[x].closeTooltip();});
-        var p=PAIR[k];lines[k].bringToFront();
-        function show(){vm[k].openTooltip();mm[p[1]].openTooltip();lines[k].openTooltip(R[k][Math.floor(R[k].length/2)]);}
-        if(fit===false){show();return;}
-        map.once('moveend',show);
-        map.flyToBounds(L.latLngBounds([[V[k][0],V[k][1]],[M[p[1]][0],M[p[1]][1]]]).pad(.5),{duration:.8,maxZoom:16});
-      }
-      items.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-pair'));});});
       var pts=[];Object.keys(V).forEach(function(k){pts.push([V[k][0],V[k][1]]);});Object.keys(M).forEach(function(k){pts.push([M[k][0],M[k][1]]);});
       map.fitBounds(L.latLngBounds(pts).pad(.1));
-      setTimeout(function(){pick('tp');},900);
+      ready=true;
+      if(queue.length){queue.forEach(function(f){f();});queue=[];}
+      else setTimeout(function(){if(!me)pick('tp');},900);
     }
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load(init);}},{rootMargin:'300px'});io.observe(el);}else load(init);
+    items.forEach(function(b){b.addEventListener('click',function(){whenReady(function(){pick(b.getAttribute('data-pair'));});});});
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();start();}},{rootMargin:'300px'});io.observe(el);}else start();
+
+    // ---- Tìm Mini Hippo gần địa chỉ của bạn ----
+    var form=document.getElementById('vmFind'),inp=document.getElementById('vmAddr'),sug=document.getElementById('vmSug'),res=document.getElementById('vmRes'),geo=document.getElementById('vmGeo');
+    function hv(a,b){var r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)*Math.sin(dg/2);return 12742*Math.asin(Math.sqrt(h));}
+    function fmt(km){return (Math.round(km*10)/10).toFixed(1).replace('.',',');}
+    function msg(html,err){res.hidden=false;res.className='vm-res'+(err?' err':'');res.innerHTML=html;}
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    form.addEventListener('submit',function(e){
+      e.preventDefault();var q=inp.value.trim(); if(q.length<3){msg('Bạn nhập địa chỉ cụ thể hơn nhé (số nhà, tên đường, quận).',true);return;}
+      sug.hidden=true;msg('Đang tìm địa chỉ...');
+      fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q+', Hồ Chí Minh')+'&lat=10.78&lon=106.68&limit=5&bbox=106.35,10.35,107.05,11.2')
+        .then(function(r){return r.json();})
+        .then(function(d){
+          var f=(d.features||[]).filter(function(x){return x.geometry&&x.geometry.coordinates;});
+          if(!f.length){msg('Chưa tìm thấy địa chỉ này. Thử ghi rõ hơn, ví dụ: "120 Lạc Long Quân, Tân Bình" hoặc bấm "Dùng vị trí hiện tại".',true);return;}
+          res.hidden=true;sug.innerHTML='';
+          f.forEach(function(x){
+            var pr=x.properties,c=x.geometry.coordinates;
+            var name=[pr.housenumber,pr.name||pr.street].filter(Boolean).join(' ');
+            var sub=[pr.street&&pr.name?pr.street:'',pr.locality,pr.district,pr.city].filter(Boolean).join(', ');
+            var li=document.createElement('li');li.tabIndex=0;li.innerHTML=esc(name||sub)+'<small>'+esc(sub)+'</small>';
+            function go(){sug.hidden=true;inp.value=name||sub;locate([c[1],c[0]],name||'Địa chỉ của bạn');}
+            li.addEventListener('click',go);li.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();go();}});
+            sug.appendChild(li);
+          });
+          sug.hidden=false;
+        })
+        .catch(function(){msg('Không tìm được lúc này, bạn thử lại sau hoặc bấm "Dùng vị trí hiện tại".',true);});
+    });
+    geo.addEventListener('click',function(){
+      if(!navigator.geolocation){msg('Trình duyệt không hỗ trợ lấy vị trí, bạn nhập địa chỉ giúp mình nhé.',true);return;}
+      msg('Đang lấy vị trí của bạn...');sug.hidden=true;
+      navigator.geolocation.getCurrentPosition(function(p){locate([p.coords.latitude,p.coords.longitude],'Vị trí của bạn');},function(){msg('Chưa lấy được vị trí. Bạn cho phép truy cập vị trí hoặc nhập địa chỉ nhé.',true);},{enableHighAccuracy:true,timeout:10000});
+    });
+    function locate(pt,label){
+      msg('Đang tính khoảng cách...');
+      whenReady(function(){
+        items.forEach(function(b){b.classList.remove('on');});
+        clearAll();Object.keys(lines).forEach(function(x){lines[x].setStyle({opacity:.25,weight:4});});
+        if(me)map.removeLayer(me); if(meLine){map.removeLayer(meLine);meLine=null;}
+        me=dot([pt[0],pt[1],label],'me');me.openTooltip();
+        var cand=Object.keys(M).map(function(k){return [k,hv(pt,M[k])];}).sort(function(a,b){return a[1]-b[1];}).slice(0,2);
+        Promise.all(cand.map(function(c){
+          var m=M[c[0]];
+          return fetch('https://router.project-osrm.org/route/v1/driving/'+pt[1]+','+pt[0]+';'+m[1]+','+m[0]+'?overview=full&geometries=geojson')
+            .then(function(r){return r.json();}).then(function(d){var rt=d.routes&&d.routes[0];return rt?{k:c[0],km:rt.distance/1000,geo:rt.geometry.coordinates.map(function(a){return [a[1],a[0]];})}:{k:c[0],km:c[1],geo:null,air:true};})
+            .catch(function(){return {k:c[0],km:c[1],geo:null,air:true};});
+        })).then(function(rs){
+          rs.sort(function(a,b){return a.km-b.km;});var best=rs[0],m=M[best.k];
+          meLine=L.polyline(best.geo||[[pt[0],pt[1]],[m[0],m[1]]],{color:'#22A06B',weight:6,opacity:.95,dashArray:best.geo?null:'8 8'}).addTo(map);
+          meLine.bindTooltip(fmt(best.km)+' km',{permanent:true,direction:'center',className:'vm-km-tip me'});
+          var mk=mm[best.k]||mm.tp; mk.openTooltip();
+          map.flyToBounds(meLine.getBounds().pad(.35),{duration:.8,maxZoom:16});
+          if(window.innerWidth<860)el.scrollIntoView({behavior:'smooth',block:'center'});
+          var dir='https://www.google.com/maps/dir/?api=1&origin='+pt[0]+','+pt[1]+'&destination='+m[0]+','+m[1]+'&travelmode=two-wheeler';
+          msg('Mini Hippo gần bạn nhất: <b>'+esc(m[2])+'</b><br>'+esc(m[3])+' · cách khoảng <b class="km">'+fmt(best.km)+' km</b>'+(best.air?' (đường chim bay)':'')+(best.km>7?'<br>Hơi xa? Bạn có thể chọn <b>lớp Online</b>.':'')+'<br><a href="'+dir+'" target="_blank" rel="noopener">Chỉ đường trên Google Maps →</a>');
+        });
+      });
+    }
   })();
   // Tab chi tiết khóa học + chọn sẵn khóa trong form
   (function(){
