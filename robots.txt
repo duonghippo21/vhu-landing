@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vhu-landing.vercel.app/sitemap.xml

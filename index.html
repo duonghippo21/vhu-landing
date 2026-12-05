@@ -2,6 +2,14 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<!-- Theo dõi: điền mã GTM (dạng GTM-XXXXXXX) vào GTM_ID là chạy -->
+<script>
+window.dataLayer=window.dataLayer||[];
+(function(){var GTM_ID='';
+if(!/^GTM-[A-Z0-9]+$/.test(GTM_ID))return;
+window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(j);})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mini Hippo - MOS, TOEIC, VSTEP cho sinh viên VHU</title>
 <meta name="description" content="Lấy chứng chỉ MOS Word + Excel, TOEIC 450, VSTEP B1 đúng chuẩn đầu ra VHU. Cơ sở Tân Phú gần trường, học Online hoặc Offline.">
@@ -1060,10 +1068,21 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPCttve1d7KpBKV9
       .then(function(res){
         if(!res||!res.ok) throw new Error((res&&res.error)||'Có lỗi, vui lòng thử lại.');
         f.style.display='none';document.getElementById('thanks').style.display='block';
+        window.dataLayer.push({event:'generate_lead',course:d.course,study_mode:d.mode,utm_source:d.utm_source||'',utm_campaign:d.utm_campaign||''});
       })
       .catch(function(err){btn.disabled=false;btn.textContent='Đăng ký tư vấn';var em=(err&&err.message)||'';if(/debug/.test(location.search)){return showErr('['+em+']');}showErr((em&&em.indexOf('Failed')<0&&em.indexOf('DBG:')!==0)?em:'Không gửi được, vui lòng thử lại hoặc gọi 0868 390 700.');});
   });
 })();
+</script>
+<script>
+// Đo lượt bấm Zalo / Messenger / Gọi điện -> đẩy sự kiện vào dataLayer cho GTM
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',ev=null;
+  if(/zalo\.me/.test(h))ev='click_zalo';else if(/m\.me\//.test(h))ev='click_messenger';else if(/^tel:/.test(h))ev='click_call';
+  if(!ev)return;
+  var loc=a.closest('.fab')?'nut_noi':a.closest('.m-bar')?'thanh_duoi_mobile':((a.closest('section[id],footer,header')||{}).id||(a.closest('footer')?'footer':'khac'));
+  window.dataLayer.push({event:ev,link_location:loc,link_url:h});
+},true);
 </script>
 </body>
 </html>
