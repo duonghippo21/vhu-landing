@@ -786,9 +786,8 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2IUNVkxWBPm7fq_
       map.flyToBounds(L.latLngBounds([[V[k][0],V[k][1]],[M[p[1]][0],M[p[1]][1]]]).pad(.5),{duration:.8,maxZoom:16});
     }
     function init(){
-      map=L.map(el,{maxZoom:16,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap'}).addTo(map);
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,opacity:.8}).addTo(map);
+      map=L.map(el,{maxZoom:18,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, USGS, &copy; OpenStreetMap'}).addTo(map);
       Object.keys(V).forEach(function(k){vm[k]=dot(V[k],'vhu');});
       Object.keys(M).forEach(function(k){mm[k]=dot(M[k],'mh');});
       Object.keys(PAIR).forEach(function(k){
