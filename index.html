@@ -196,14 +196,14 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .vm-txt small{font-size:13px;color:#5A6785;line-height:1.4}
 .vm-txt em{font-style:normal;color:#0043D2;font-weight:700}
 .vm-note{margin:2px 0 0;font-size:12px;color:#5A6785}
-.vm-map-wrap{position:relative;min-height:460px;border-radius:18px;overflow:hidden;background:#EAF0FA}
+.vm-map-wrap{position:relative;min-height:480px;border-radius:18px;overflow:hidden;background:#EAF0FA}
 .vm-map{position:absolute;inset:0}
-.vm-pin{display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);white-space:nowrap}
-.vm-pin span{font:800 12px/1 Inter,sans-serif;padding:6px 9px;border-radius:8px;color:#FFFFFF;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.vm-pin::after{content:"";width:0;height:0;border:6px solid transparent;margin-top:-1px}
-.vm-pin.vhu span{background:#E5484D}.vm-pin.vhu::after{border-top-color:#E5484D}
-.vm-pin.mh span{background:#0043D2;display:flex;align-items:center;gap:5px}.vm-pin.mh::after{border-top-color:#0043D2}
-.vm-pin.mh img{width:16px;height:16px;border-radius:50%;background:#fff}
+.vm-dot{position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.35);border:3px solid #FFFFFF}
+.vm-dot.vhu{width:16px;height:16px;border-radius:5px;background:#E5484D}
+.vm-dot.mh{width:18px;height:18px;border-radius:50%;background:#0043D2}
+.vm-lbl{border:0 !important;border-radius:8px !important;color:#FFFFFF !important;font:800 12px Inter,sans-serif !important;padding:5px 9px !important;box-shadow:0 4px 10px rgba(0,0,0,.2) !important}
+.vm-lbl.vhu{background:#E5484D !important}.vm-lbl.vhu::before{border-top-color:#E5484D !important}
+.vm-lbl.mh{background:#0043D2 !important}.vm-lbl.mh::before{border-top-color:#0043D2 !important}
 .vm-km-tip{background:#FFC72C !important;color:#0B1B4D !important;border:0 !important;border-radius:999px !important;font:800 13px Inter,sans-serif !important;padding:4px 10px !important;box-shadow:0 4px 10px rgba(0,0,0,.18) !important}
 .vm-km-tip::before{display:none}
 @media (max-width:860px){.vm{grid-template-columns:minmax(0,1fr);padding:14px}.vm-map-wrap{min-height:360px;order:-1}}
@@ -727,40 +727,47 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2IUNVkxWBPm7fq_
     var el=document.getElementById('vhuMap'); if(!el) return;
     var R={"tp":[[10.78452,106.64205],[10.78456,106.64217],[10.78412,106.64231],[10.78402,106.64234],[10.78401,106.64235],[10.78396,106.64237],[10.78364,106.64247],[10.78359,106.64249],[10.78333,106.64257],[10.78281,106.64273],[10.78279,106.64274],[10.78261,106.64281],[10.78244,106.64287],[10.78226,106.64294],[10.78223,106.64295],[10.78175,106.64317],[10.78173,106.64318],[10.78146,106.6433],[10.78144,106.64332],[10.78139,106.64334],[10.78136,106.64329],[10.78125,106.6431],[10.7812,106.64301],[10.7811,106.64282],[10.78107,106.64278],[10.78104,106.64273],[10.781,106.64268],[10.78096,106.64264],[10.7809,106.6426],[10.78084,106.64257],[10.78056,106.64241],[10.78053,106.64239],[10.78044,106.64235],[10.78035,106.64231],[10.78027,106.64227],[10.78023,106.64226],[10.7802,106.64224],[10.78016,106.64223],[10.78012,106.64222],[10.78008,106.64222],[10.77986,106.64218],[10.77957,106.64212],[10.77952,106.6421],[10.77888,106.64187],[10.77851,106.64173],[10.77843,106.6417],[10.77837,106.64167],[10.77799,106.64153],[10.77794,106.6415],[10.77771,106.64141],[10.77739,106.64129]],"q10":[[10.76802,106.67504],[10.76763,106.6748],[10.76763,106.67478],[10.76768,106.67463],[10.76774,106.67462],[10.76779,106.6746],[10.76784,106.67456],[10.76788,106.67452],[10.76791,106.67447],[10.76792,106.67442],[10.76792,106.67438],[10.76797,106.67436],[10.76834,106.67422],[10.76843,106.67419],[10.76885,106.67402],[10.76916,106.6739],[10.76945,106.67379],[10.76978,106.67366],[10.77013,106.67352],[10.77027,106.67346],[10.77065,106.67332],[10.77079,106.67326],[10.77086,106.67321],[10.7709,106.67316],[10.77097,106.67306],[10.77106,106.673],[10.77202,106.6725],[10.77222,106.6724],[10.77244,106.67227],[10.77253,106.67222],[10.77304,106.67199],[10.77352,106.67176],[10.77365,106.67163],[10.77411,106.67181],[10.77425,106.67187],[10.77446,106.67191],[10.77509,106.67193],[10.7753,106.67195],[10.77538,106.67195],[10.7754,106.67168]],"q12":[[10.86124,106.67557],[10.86124,106.67534],[10.86165,106.67536],[10.86172,106.67537],[10.86172,106.67575],[10.86166,106.67704],[10.86164,106.67736],[10.86155,106.67843],[10.86151,106.67896],[10.8615,106.67908],[10.86146,106.67951],[10.86143,106.67995],[10.86139,106.68039],[10.86136,106.68079],[10.86134,106.68112],[10.86115,106.68389],[10.86113,106.68427],[10.86101,106.68629],[10.86086,106.68873],[10.86084,106.68901],[10.86068,106.6916],[10.86067,106.69176],[10.86067,106.69189],[10.86064,106.69245],[10.86047,106.69514],[10.86045,106.69529],[10.86042,106.69574],[10.86035,106.69642],[10.86024,106.69741],[10.8601,106.6985],[10.86008,106.69862],[10.85985,106.69867],[10.85967,106.69871],[10.85902,106.69884]],"bc":[[10.70946,106.64332],[10.72232,106.65969],[10.72483,106.66407],[10.7265,106.6684],[10.72761,106.67364],[10.72823,106.70051],[10.73396,106.69992],[10.74043,106.70099],[10.74125,106.69608],[10.74782,106.69572],[10.74808,106.69634]]};
     var V={tp:[10.78462,106.64202,'VHU Tân Phú'],q10:[10.76807,106.67495,'VHU Quận 10'],q12:[10.86106,106.67556,'VHU Quận 12'],bc:[10.70877,106.64388,'VHU Bình Chánh']};
-    var M={tp:[10.77744,106.64116,'Mini Hippo Tân Phú'],tp2:[10.77696,106.64174,''],q10:[10.77544,106.67168,'Mini Hippo Q.10'],q12:[10.85901,106.69879,'Mini Hippo Q.12'],q7:[10.74808,106.69638,'Mini Hippo Q.7']};
+    var M={tp:[10.77744,106.64116,'Mini Hippo Tân Phú'],q10:[10.77544,106.67168,'Mini Hippo Quận 10'],q12:[10.85901,106.69879,'Mini Hippo Quận 12'],q7:[10.74808,106.69638,'Mini Hippo Quận 7']};
     var PAIR={tp:['tp','tp','0,9 km'],q10:['q10','q10','1,0 km'],q12:['q12','q12','2,7 km'],bc:['bc','q7','9,6 km']};
     function load(cb){
       var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l);
       var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=cb;document.head.appendChild(s);
     }
     function init(){
-      var map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomControl:true,attributionControl:true});
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
-      function pin(p,cls,html){return L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="vm-pin '+cls+'">'+html+'</div>',iconSize:[0,0]})}).addTo(map);}
-      Object.keys(V).forEach(function(k){pin(V[k],'vhu','<span>'+V[k][2]+'</span>');});
-      Object.keys(M).forEach(function(k){if(M[k][2]) pin(M[k],'mh','<span><img src="assets/logo-tron-192.webp" alt="">'+M[k][2]+'</span>');});
-      var lines={},all=[];
+      var map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+      function dot(p,cls){
+        var m=L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="vm-dot '+cls+'"></div>',iconSize:[0,0]})}).addTo(map);
+        m.bindTooltip(p[2],{direction:'top',offset:[0,-10],className:'vm-lbl '+cls});
+        return m;
+      }
+      var vm={},mm={};
+      Object.keys(V).forEach(function(k){vm[k]=dot(V[k],'vhu');});
+      Object.keys(M).forEach(function(k){mm[k]=dot(M[k],'mh');});
+      var lines={};
       Object.keys(PAIR).forEach(function(k){
-        var pts=R[k]; all=all.concat(pts);
-        var ln=L.polyline(pts,{color:'#0043D2',weight:5,opacity:.35,dashArray:k==='bc'?'8 8':null}).addTo(map);
-        var mid=pts[Math.floor(pts.length/2)];
-        ln.bindTooltip(PAIR[k][2],{permanent:true,direction:'center',className:'vm-km-tip'});
+        var ln=L.polyline(R[k],{color:'#0043D2',weight:4,opacity:.35,dashArray:k==='bc'?'8 8':null}).addTo(map);
+        ln.bindTooltip(PAIR[k][2],{direction:'center',className:'vm-km-tip'});
         ln.on('click',function(){pick(k);});
         lines[k]=ln;
       });
       var items=[].slice.call(document.querySelectorAll('.vm-item'));
       function pick(k,fit){
         items.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pair')===k);});
-        Object.keys(lines).forEach(function(x){lines[x].setStyle({opacity:x===k?.95:.3,weight:x===k?6:4});});
-        lines[k].bringToFront();
-        if(fit!==false){var p=PAIR[k];map.flyToBounds(L.latLngBounds([V[k],M[p[1]]].map(function(a){return [a[0],a[1]];})).pad(.6),{duration:.8,maxZoom:16});}
+        Object.keys(lines).forEach(function(x){lines[x].setStyle({opacity:x===k?.95:.3,weight:x===k?6:4});lines[x].closeTooltip();});
+        Object.keys(vm).forEach(function(x){vm[x].closeTooltip();});Object.keys(mm).forEach(function(x){mm[x].closeTooltip();});
+        var p=PAIR[k];lines[k].bringToFront();
+        function show(){vm[k].openTooltip();mm[p[1]].openTooltip();lines[k].openTooltip(R[k][Math.floor(R[k].length/2)]);}
+        if(fit===false){show();return;}
+        map.once('moveend',show);
+        map.flyToBounds(L.latLngBounds([[V[k][0],V[k][1]],[M[p[1]][0],M[p[1]][1]]]).pad(.5),{duration:.8,maxZoom:16});
       }
       items.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-pair'));});});
       var pts=[];Object.keys(V).forEach(function(k){pts.push([V[k][0],V[k][1]]);});Object.keys(M).forEach(function(k){pts.push([M[k][0],M[k][1]]);});
-      map.fitBounds(L.latLngBounds(pts).pad(.08));
-      pick('tp',false);
+      map.fitBounds(L.latLngBounds(pts).pad(.1));
+      setTimeout(function(){pick('tp');},900);
     }
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load(init);}},{rootMargin:'400px'});io.observe(el);}else load(init);
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load(init);}},{rootMargin:'300px'});io.observe(el);}else load(init);
   })();
   // Tab chi tiết khóa học + chọn sẵn khóa trong form
   (function(){
