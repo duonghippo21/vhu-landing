@@ -41,7 +41,7 @@ a{color:#0043D2}
 .lib-hero .wrap{padding-top:44px;padding-bottom:36px;display:flex;flex-direction:column;gap:12px}
 .lib-hero h1{margin:0;font-size:38px;line-height:1.2;font-weight:800;color:#0A2A8A}
 .lib-hero h1 em{font-style:normal;color:#FFC72C;-webkit-text-stroke:1.2px #0A2A8A;paint-order:stroke fill}
-.lib-hero p{margin:0;font-size:17px;color:#3A4A6B;max-width:720px}
+.lib-hero p{margin:0;font-size:17px;color:#3A4A6B}
 .lib-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
 .lib-search{flex:1 1 320px;max-width:520px;height:50px;border:1.5px solid #C9D5EC;border-radius:999px;padding:0 20px;font:inherit;font-size:16px;color:#0B1B4D;background:#FFFFFF}
 .lib-search:focus{outline:2px solid #0043D2;outline-offset:1px;border-color:#0043D2}
