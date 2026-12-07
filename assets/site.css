@@ -17,7 +17,7 @@ a{color:#0043D2}
 .sh-nav{display:flex;gap:24px;font-size:15px;font-weight:600}
 .sh-nav a{text-decoration:none;color:#0B1B4D;white-space:nowrap}
 .sh-nav a:hover{color:#0043D2}
-.sh-nav a.on{color:#0043D2;box-shadow:inset 0 -2px 0 #0043D2}
+.sh-nav a.on{color:#0043D2}
 .sh-cta{background:#0043D2;color:#FFFFFF !important;text-decoration:none;font-weight:700;font-size:16px;padding:0 22px;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 
 /* Footer */
