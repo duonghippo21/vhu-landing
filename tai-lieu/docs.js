@@ -6,7 +6,7 @@ window.MH_DOCS = [
     subject: 'Lịch sử Đảng Cộng sản Việt Nam',
     type: 'Bộ ôn tập',
     meta: ['🧠 Bộ ôn tập', '247 câu', 'Flashcard · Trắc nghiệm'],
-    cover: '/assets/docs/lsd/cover.webp'
+    cover: '/assets/docs/lsd/cover-vhu.webp'
   },
   {
     slug: 'tieu-luan-bat-binh-dang-gioi',
