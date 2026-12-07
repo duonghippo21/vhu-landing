@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài liệu học tập cho sinh viên VHU - Mini Hippo</title>
+<meta name="description" content="Thư viện tiểu luận, tài liệu tham khảo các môn học tại Đại học Văn Hiến (VHU). Xem trực tuyến và tải PDF miễn phí.">
+<link rel="canonical" href="https://vhu.trungtamminihippo.edu.vn/tai-lieu">
+<meta property="og:title" content="Tài liệu học tập cho sinh viên VHU - Mini Hippo">
+<meta property="og:description" content="Tiểu luận, tài liệu tham khảo các môn học tại VHU. Xem và tải PDF miễn phí.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vhu.trungtamminihippo.edu.vn/tai-lieu">
+<meta property="og:image" content="https://vhu.trungtamminihippo.edu.vn/assets/og-hero.jpg?v=2">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/js/track.js"></script>
+</head>
+<body>
+
+<header class="sh">
+<div class="sh-in">
+<a class="sh-logo" href="/"><img src="/assets/logo-tron-192.webp" alt="Logo Mini Hippo"><span><small>Trung tâm Ngoại ngữ Tin học</small><b>Mini Hippo</b></span></a>
+<nav class="sh-nav" aria-label="Menu chính">
+<a href="/#chuan-dau-ra">Chuẩn đầu ra VHU</a>
+<a href="/#khoa-hoc">Học phí</a>
+<a href="/#chi-tiet">Khóa học</a>
+<a href="/tai-lieu" class="on" aria-current="page">Tài liệu</a>
+<a href="/#faq">Hỏi đáp</a>
+</nav>
+<a class="sh-cta" href="/#dang-ky">Đăng ký tư vấn</a>
+</div>
+</header>
+
+<main>
+<section class="lib-hero">
+<div class="wrap">
+<span class="pill y">📚 Miễn phí cho sinh viên</span>
+<h1>Tài liệu học tập cho sinh viên <em>VHU</em></h1>
+<p>Tiểu luận, bài tập lớn và tài liệu tham khảo các môn học tại Đại học Văn Hiến. Xem trực tuyến hoặc tải PDF về máy, không cần đăng ký.</p>
+<div class="lib-tools">
+<input class="lib-search" id="q" type="search" placeholder="Tìm theo tên môn hoặc đề tài…" aria-label="Tìm tài liệu">
+<div class="lib-chips" id="chips" role="group" aria-label="Lọc theo loại tài liệu"></div>
+</div>
+</div>
+</section>
+
+<section class="wrap">
+<div class="lib-grid" id="grid"></div>
+<div class="lib-empty" id="empty" hidden>Chưa có tài liệu phù hợp. Bạn cần tài liệu môn nào? <a href="https://zalo.me/0868390700" target="_blank" rel="noopener" data-loc="thu_vien_trong">Nhắn Zalo</a> để Mini Hippo bổ sung nhé.</div>
+
+<div class="lib-share">
+<div>
+<h2>Bạn có tiểu luận hay muốn chia sẻ?</h2>
+<p>Gửi file cho Mini Hippo để giúp các bạn khóa sau. Thông tin cá nhân sẽ được ẩn trước khi đăng.</p>
+</div>
+<a class="btn p" href="https://zalo.me/0868390700" target="_blank" rel="noopener" data-loc="thu_vien_gop">Gửi tài liệu qua Zalo</a>
+</div>
+</section>
+</main>
+
+<footer class="sf">
+<div class="sf-in">
+<div><b style="color:#FFFFFF;font-size:17px">Trung tâm Ngoại ngữ Tin học Mini Hippo</b></div>
+<div>Hotline / Zalo: <a href="tel:0868390700">0868 390 700</a> · <a href="https://www.facebook.com/vhutailieumostoeic/" target="_blank" rel="noopener">VHU - Tài Liệu - MOS &amp; TOEIC</a></div>
+</div>
+</footer>
+
+<script src="/tai-lieu/docs.js"></script>
+<script>
+(function(){
+  var docs=window.MH_DOCS||[],grid=document.getElementById('grid'),q=document.getElementById('q'),chips=document.getElementById('chips'),empty=document.getElementById('empty'),cur='Tất cả';
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');}
+  var types=['Tất cả'];docs.forEach(function(d){if(types.indexOf(d.type)<0)types.push(d.type);});
+  chips.innerHTML=types.map(function(t){return '<button type="button" class="chip" aria-pressed="'+(t===cur)+'">'+esc(t)+'</button>';}).join('');
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.textContent;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b);});render();});
+  q.addEventListener('input',render);
+  function render(){
+    var k=norm(q.value.trim());
+    var list=docs.filter(function(d){return (cur==='Tất cả'||d.type===cur)&&(!k||norm(d.title+' '+d.subject+' '+d.type).indexOf(k)>=0);});
+    grid.innerHTML=list.map(function(d){return '<a class="doc" href="/tai-lieu/'+d.slug+'"><div class="doc-cover"><img src="'+d.cover+'" alt="" loading="lazy"></div><div class="doc-b"><span class="doc-sub">'+esc(d.subject)+'</span><h3>'+esc(d.title)+'</h3><div class="doc-meta"><span>📄 '+esc(d.type)+'</span><span>'+d.pages+' trang</span><span>'+d.year+'</span></div></div></a>';}).join('');
+    empty.hidden=list.length>0;
+  }
+  render();
+})();
+</script>
+</body>
+</html>
