@@ -10,18 +10,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "vhu-landing.vercel.app"
-        }
-      ],
-      "destination": "https://vhu.trungtamminihippo.edu.vn/:path*",
-      "permanent": true
-    }
   ]
 }
