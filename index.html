@@ -264,6 +264,15 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .fq-item p{margin:10px 0 0;font-size:15px;line-height:1.7;color:#3A4A6B}
 .fq-item p a,.fq-more a{color:#0043D2;font-weight:700}
 .fq-more{margin:6px 0 0;text-align:center;font-size:15px;color:#5A6785}
+.hero-art{position:relative;aspect-ratio:868/650}
+.hero-art .ha-body{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:62% 98%;animation:haBob 4.2s ease-in-out infinite}
+.hero-art .ha-ico{position:absolute;height:auto;animation:haPop .6s cubic-bezier(.34,1.56,.64,1) var(--o) both,var(--a) var(--d) ease-in-out calc(var(--o) + .6s) infinite}
+@keyframes haBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-1.2deg)}}
+@keyframes haPop{from{opacity:0;transform:scale(.3) translateX(60%)}to{opacity:1;transform:none}}
+@keyframes fA{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-6deg)}}
+@keyframes fB{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(5deg)}}
+@keyframes fC{0%,100%{transform:translate(0,0)}50%{transform:translate(-5px,-10px)}}
+@media (prefers-reduced-motion:reduce){.hero-art .ha-body,.hero-art .ha-ico{animation:none}}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -445,7 +454,16 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 </div>
 </div>
 <div style="flex: 1 1 min(440px, 100%); min-width: 0; display: flex; justify-content: center">
-<img src="assets/hippo-vhu.webp" class="hero-img" alt="Linh vật hà mã Mini Hippo mặc áo đồng phục, giơ ngón cái cạnh biểu tượng Word, Excel, PowerPoint" style="width: 100%; max-width: 560px; height: auto; display: block">
+<div class="hero-img hero-art" style="width: 100%; max-width: 560px">
+<img src="assets/hippo-body.webp" class="ha-body" alt="Linh vật hà mã Mini Hippo mặc áo đồng phục, giơ ngón cái cạnh biểu tượng Word, Excel, PowerPoint" width="868" height="650">
+<img src="assets/ico-0.webp" alt="" aria-hidden="true" class="ha-ico" style="left:19.12%;top:44.46%;width:7.72%;--a:fA;--d:3.6s;--o:0.00s">
+<img src="assets/ico-1.webp" alt="" aria-hidden="true" class="ha-ico" style="left:29.84%;top:49.54%;width:10.14%;--a:fB;--d:4.2s;--o:0.12s">
+<img src="assets/ico-2.webp" alt="" aria-hidden="true" class="ha-ico" style="left:4.03%;top:51.08%;width:9.79%;--a:fC;--d:3.2s;--o:0.24s">
+<img src="assets/ico-3.webp" alt="" aria-hidden="true" class="ha-ico" style="left:14.98%;top:54.00%;width:15.67%;--a:fA;--d:4.6s;--o:0.36s">
+<img src="assets/ico-4.webp" alt="" aria-hidden="true" class="ha-ico" style="left:0.00%;top:64.15%;width:7.95%;--a:fB;--d:3.9s;--o:0.48s">
+<img src="assets/ico-5.webp" alt="" aria-hidden="true" class="ha-ico" style="left:6.45%;top:67.85%;width:12.10%;--a:fC;--d:3.4s;--o:0.60s">
+<img src="assets/ico-6.webp" alt="" aria-hidden="true" class="ha-ico" style="left:28.23%;top:68.00%;width:11.52%;--a:fA;--d:4.4s;--o:0.72s">
+</div>
 </div>
 </div>
 </section>
