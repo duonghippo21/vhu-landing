@@ -25,7 +25,7 @@
 .st-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.22);margin-top:12px;overflow:hidden}
 .st-bar i{display:block;height:100%;width:0;background:#FFC72C;border-radius:999px;transition:width .4s}
 .st-reset{margin-top:10px;background:none;border:0;color:#DCE6FF;font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
-.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
 .mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid #DCE6F8;background:#FFFFFF;font:inherit;cursor:pointer;color:#0B1B4D;transition:border-color .2s,background .2s}
 .mode b{font-size:16px;font-weight:800}
 .mode span{font-size:13px;color:#5A6785}
@@ -109,8 +109,50 @@
 .st-cta h2{margin:0;font-size:20px;font-weight:800}.st-cta h2 em{font-style:normal;color:#FFC72C}
 .st-cta p{margin:4px 0 0;color:#DCE6FF;font-size:14.5px}
 .st-cta .btn.p{background:#FFC72C;border-color:#FFC72C;color:#0B1B4D}
+
+.mode-x{border-color:#FFC72C;background:#FFF8E1}
+.mode-x[aria-selected="true"]{background:#FFC72C;border-color:#FFC72C;color:#0B1B4D}.mode-x[aria-selected="true"] span{color:#5C3D00}
+.ex-intro{text-align:center;padding:22px 10px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ex-intro h3{margin:0;font-size:24px;color:#0A2A8A}
+.ex-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:640px}
+.ex-rules div{background:#F3F7FF;border-radius:14px;padding:14px 10px}
+.ex-rules b{display:block;font-size:26px;font-weight:800;color:#0043D2}
+.ex-rules span{font-size:13.5px;color:#3A4A6B}
+.ex-intro ul{margin:0;padding-left:20px;text-align:left;max-width:640px;color:#3A4A6B;font-size:14.5px;line-height:1.7}
+.ex-best{font-size:14px;color:#5A6785}
+.ex-top{position:sticky;top:76px;z-index:5;background:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0 12px;border-bottom:1px solid #EEF2FA;margin-bottom:14px}
+.ex-time{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:800;color:#0A2A8A;font-variant-numeric:tabular-nums;background:#F3F7FF;border-radius:12px;padding:6px 14px}
+.ex-time.warn{color:#C4262B;background:#FDECEC;animation:ctPulse 1s ease-in-out infinite}
+.ex-done{font-size:14px;font-weight:700;color:#5A6785}
+.ex-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+.ex-pal{position:sticky;top:150px;border:1px solid #DCE6F8;border-radius:16px;padding:14px}
+.ex-pal h4{margin:0 0 10px;font-size:14px;color:#0A2A8A}
+.ex-dots{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.ex-dots button{aspect-ratio:1;border-radius:8px;border:1.5px solid #C9D5EC;background:#FFFFFF;color:#3A4A6B;font-size:12.5px;font-weight:700;cursor:pointer;padding:0}
+.ex-dots button.ans{background:#0043D2;border-color:#0043D2;color:#FFFFFF}
+.ex-dots button.cur{outline:2px solid #FFC72C;outline-offset:1px}
+.ex-dots button.flag{box-shadow:inset 0 -4px 0 #F2B705}
+.ex-dots button.ok{background:#22A06B;border-color:#22A06B;color:#FFFFFF}
+.ex-dots button.no{background:#E5484D;border-color:#E5484D;color:#FFFFFF}
+.ex-leg{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px;font-size:12px;color:#5A6785}
+.ex-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.ex-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ex-flag{background:none;border:0;font:inherit;font-size:13.5px;font-weight:700;color:#7A5A00;cursor:pointer;padding:0}
+.qz-opt.sel{border-color:#0043D2;background:#EAF1FF}.qz-opt.sel b{background:#0043D2;color:#FFFFFF}
+.ex-score{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 18px}
+.ex-score .big{font-size:60px;font-weight:800;line-height:1;color:#0043D2}
+.ex-score .big small{font-size:24px;color:#5A6785}
+.ex-stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ex-stats span{background:#F3F7FF;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:#3A4A6B}
+.ex-rv{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.ex-rv .it{border:1.5px solid #E6ECF8;border-radius:14px;padding:12px 14px}
+.ex-rv .it.no{border-color:#F4C7C7;background:#FFFAFA}.ex-rv .it.ok{border-color:#BFE8D3;background:#F7FDF9}
+.ex-rv .it p{margin:0 0 6px;font-weight:700;color:#0B1B4D;font-size:15px;line-height:1.5}
+.ex-rv .it div{font-size:14px;line-height:1.55;margin-top:4px}
+.ex-rv .y{color:#C4262B}.ex-rv .c{color:#137A4B}
+@media (max-width:900px){.ex-grid{grid-template-columns:minmax(0,1fr)}.ex-pal{position:static;order:-1}.ex-dots{grid-template-columns:repeat(10,1fr)}.ex-top{top:62px}.ex-rules b{font-size:22px}}
 .qa,.fc,.qz-q,.qz-opt{-webkit-user-select:none;user-select:none}
-@media (max-width:900px){.st-hero{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.st-hero{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-x{grid-column:1/-1}}
 @media (max-width:640px){.st-hero h1{font-size:25px}.panel{padding:14px}.qa{padding-left:14px}.fc{min-height:340px}.fc-f,.fc-b{padding:22px}.fc-q{font-size:18px}.fc-a{font-size:16px}.qz-q{font-size:17px}.mode{padding:12px}.mode b{font-size:15px}}
 </style>
 </head>
@@ -138,7 +180,7 @@
 <div>
 <span class="pill">🧠 Bộ công cụ ôn tập</span>
 <h1>Ôn tập Lịch sử Đảng Cộng sản Việt Nam</h1>
-<p><b>247 câu hỏi kèm đáp án</b>. Tra cứu nhanh, lật flashcard, làm trắc nghiệm hoặc tự kiểm tra. Tiến độ được lưu trên máy của bạn.</p>
+<p><b>247 câu hỏi kèm đáp án</b>. Tra cứu nhanh, lật flashcard, làm trắc nghiệm, tự kiểm tra hoặc <b>thi thử 40 câu trong 60 phút</b>. Tiến độ được lưu trên máy của bạn.</p>
 </div>
 <div class="st-prog" aria-live="polite">
 <div><b id="pKnown">0</b> / 247 câu đã thuộc</div>
@@ -153,6 +195,7 @@
 <button class="mode" role="tab" aria-selected="false" data-m="fc"><b>🃏 Flashcard</b><span>Lật thẻ để học thuộc</span></button>
 <button class="mode" role="tab" aria-selected="false" data-m="tn"><b>✅ Trắc nghiệm</b><span>Chọn đáp án đúng</span></button>
 <button class="mode" role="tab" aria-selected="false" data-m="tl"><b>✍️ Tự kiểm tra</b><span>Nhớ lại rồi tự chấm</span></button>
+<button class="mode mode-x" role="tab" aria-selected="false" data-m="ex"><b>⏱️ Thi thử</b><span>40 câu · 60 phút · chấm điểm</span></button>
 </div>
 
 <!-- TRA CỨU -->
@@ -444,6 +487,9 @@
 <!-- TRẮC NGHIỆM -->
 <section class="panel" id="m-tn" hidden><div id="tnBox"></div></section>
 
+<!-- THI THỬ -->
+<section class="panel" id="m-ex" hidden><div id="exBox"></div></section>
+
 <!-- TỰ KIỂM TRA -->
 <section class="panel" id="m-tl" hidden><div id="tlBox"></div></section>
 
@@ -511,9 +557,10 @@ document.getElementById('qList').addEventListener('click',function(e){var b=e.ta
 /* chuyển chế độ */
 var modes=[].slice.call(document.querySelectorAll('.mode'));
 modes.forEach(function(m){m.addEventListener('click',function(){var k=m.getAttribute('data-m');
+  if(exOn&&k!=='ex'&&!confirm('Bạn đang làm bài thi thử. Rời đi sẽ mất bài làm, vẫn tiếp tục?'))return;if(exOn&&k!=='ex'){clearInterval(exTimer);exOn=false;}
   modes.forEach(function(x){x.setAttribute('aria-selected',x===m);});
-  ['tra','fc','tn','tl'].forEach(function(p){document.getElementById('m-'+p).hidden=(p!==k);});
-  if(k==='fc')fcBuild();if(k==='tn')tnStart();if(k==='tl')tlStart();
+  ['tra','fc','tn','tl','ex'].forEach(function(p){document.getElementById('m-'+p).hidden=(p!==k);});
+  if(k==='fc')fcBuild();if(k==='tn')tnStart();if(k==='tl')tlStart();if(k==='ex')exIntro();
   if(window.track)track('study_mode',{mode:k,doc:'lich-su-dang'});
 });});
 
@@ -605,6 +652,75 @@ function tlRun(pool){
     });
   }
   show();
+}
+
+
+/* thi thử */
+var exBox=document.getElementById('exBox'),EXN=40,EXT=60*60,exTimer=null,exOn=false;
+function bestGet(){try{return JSON.parse(localStorage.getItem('mh_lsd_best')||'null');}catch(e){return null;}}
+function bestSet(v){try{localStorage.setItem('mh_lsd_best',JSON.stringify(v));}catch(e){}}
+window.addEventListener('beforeunload',function(e){if(exOn){e.preventDefault();e.returnValue='';}});
+function exIntro(){
+  if(exOn)return;
+  var b=bestGet();
+  exBox.innerHTML='<div class="ex-intro"><h3>⏱️ Thi thử Lịch sử Đảng</h3>'+
+  '<div class="ex-rules"><div><b>'+EXN+'</b><span>câu trắc nghiệm</span></div><div><b>60</b><span>phút làm bài</span></div><div><b>10</b><span>thang điểm</span></div></div>'+
+  '<ul><li>Đề lấy ngẫu nhiên '+EXN+' câu từ ngân hàng câu hỏi, mỗi lần thi là một đề khác.</li><li>Được chuyển qua lại giữa các câu, đổi đáp án và đánh dấu câu cần xem lại.</li><li>Hết giờ bài tự nộp. Mỗi câu đúng được 0,25 điểm.</li></ul>'+
+  (b?'<div class="ex-best">Điểm cao nhất của bạn: <b>'+b.s.toFixed(2).replace('.',',')+'</b> / 10</div>':'')+
+  '<button type="button" class="btn p" id="exGo">Bắt đầu làm bài</button></div>';
+  exBox.querySelector('#exGo').addEventListener('click',exRun);
+}
+function fmt(t){var m=Math.floor(t/60),s=t%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+function exRun(){
+  var pool=shuffle(withAns).slice(0,EXN),ans={},flag={},cur=0,t0=Date.now(),left=EXT;
+  var opts=pool.map(function(x){var used={},out=[x.a];used[norm(x.a)]=1;var o=shuffle(withAns);
+    for(var j=0;j<o.length&&out.length<4;j++){var k=norm(o[j].a);if(!used[k]&&o[j].id!==x.id){used[k]=1;out.push(o[j].a);}}return shuffle(out);});
+  exOn=true;if(window.track)track('exam_start',{doc:'lich-su-dang'});
+  exBox.innerHTML='<div class="ex-top"><span class="ex-time" id="exT">⏱ 60:00</span><span class="ex-done" id="exD"></span><button type="button" class="btn p" id="exSub">Nộp bài</button></div>'+
+    '<div class="ex-grid"><div id="exQ"></div><aside class="ex-pal"><h4>Danh sách câu</h4><div class="ex-dots" id="exDots"></div>'+
+    '<div class="ex-leg"><span><i style="background:#0043D2"></i>Đã làm</span><span><i style="border:1.5px solid #C9D5EC"></i>Chưa làm</span><span><i style="background:#F2B705"></i>Xem lại</span></div></aside></div>';
+  var dots=document.getElementById('exDots');
+  dots.innerHTML=pool.map(function(x,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>';}).join('');
+  dots.addEventListener('click',function(e){var b=e.target.closest('button');if(b){cur=+b.getAttribute('data-i');draw();}});
+  function paintDots(){[].forEach.call(dots.children,function(b,i){b.className=(ans[i]!=null?'ans ':'')+(flag[i]?'flag ':'')+(i===cur?'cur':'');});
+    document.getElementById('exD').textContent='Đã làm '+Object.keys(ans).length+'/'+EXN;}
+  function draw(){
+    var x=pool[cur];
+    document.getElementById('exQ').innerHTML='<div class="qz-head"><span>Câu '+(cur+1)+' / '+EXN+'</span><button type="button" class="ex-flag" id="exFl">'+(flag[cur]?'★ Bỏ đánh dấu':'☆ Đánh dấu xem lại')+'</button></div>'+
+      '<p class="qz-q">'+esc(x.q)+'</p><div class="qz-opts">'+opts[cur].map(function(a,k){return '<button type="button" class="qz-opt'+(ans[cur]===k?' sel':'')+'" data-k="'+k+'"><b>'+'ABCD'[k]+'</b><span>'+esc(a)+'</span></button>';}).join('')+'</div>'+
+      '<div class="ex-nav"><button type="button" class="btn o" id="exP"'+(cur?'':' disabled')+'>← Câu trước</button><button type="button" class="btn p" id="exN">'+(cur<EXN-1?'Câu sau →':'Nộp bài')+'</button></div>';
+    document.querySelectorAll('#exQ .qz-opt').forEach(function(b){b.addEventListener('click',function(){ans[cur]=+b.getAttribute('data-k');draw();});});
+    document.getElementById('exFl').addEventListener('click',function(){flag[cur]=!flag[cur];draw();});
+    document.getElementById('exP').addEventListener('click',function(){if(cur){cur--;draw();}});
+    document.getElementById('exN').addEventListener('click',function(){if(cur<EXN-1){cur++;draw();}else ask();});
+    paintDots();
+  }
+  function ask(){var miss=EXN-Object.keys(ans).length;
+    if(confirm(miss?('Bạn còn '+miss+' câu chưa làm. Vẫn nộp bài?'):'Nộp bài và xem điểm?'))finish(false);}
+  document.getElementById('exSub').addEventListener('click',ask);
+  function tick(){left=EXT-Math.floor((Date.now()-t0)/1000);if(left<=0){left=0;finish(true);return;}
+    var el=document.getElementById('exT');if(el){el.textContent='⏱ '+fmt(left);el.classList.toggle('warn',left<=300);}}
+  exTimer=setInterval(tick,1000);
+  function finish(auto){
+    clearInterval(exTimer);exOn=false;
+    var ok=0,used=Math.min(EXT,Math.round((Date.now()-t0)/1000));
+    pool.forEach(function(x,i){var right=ans[i]!=null&&opts[i][ans[i]]===x.a;if(right){ok++;st.k[x.id]=1;}});save();paint();
+    var sc=ok*10/EXN,b=bestGet();if(!b||sc>b.s)bestSet({s:sc,d:Date.now()});
+    if(window.track)track('exam_finish',{doc:'lich-su-dang',score:sc,correct:ok,total:EXN,seconds:used,auto:auto});
+    var lv=sc>=8?'Xuất sắc! Bạn đã sẵn sàng đi thi 🎉':sc>=6.5?'Khá tốt! Ôn thêm các câu sai là chắc điểm cao.':sc>=5?'Đạt yêu cầu, nhưng nên ôn thêm bằng Flashcard.':'Chưa đạt. Hãy ôn bằng Flashcard rồi thi lại nhé.';
+    exBox.innerHTML=(auto?'<div class="note">⏰ Hết giờ! Bài đã được nộp tự động.</div>':'')+
+      '<div class="ex-score"><div class="big">'+sc.toFixed(2).replace('.',',')+'<small> / 10</small></div><p style="margin:0;color:#3A4A6B">'+lv+'</p>'+
+      '<div class="ex-stats"><span>✓ Đúng '+ok+'</span><span>✗ Sai '+(Object.keys(ans).length-ok)+'</span><span>○ Bỏ trống '+(EXN-Object.keys(ans).length)+'</span><span>⏱ '+fmt(used)+'</span></div>'+
+      '<div class="qz-pick" style="margin-top:8px"><button type="button" class="btn p" id="exAgain">Thi đề mới</button><button type="button" class="btn o" id="exWrong">Chỉ xem câu sai</button></div></div>'+
+      '<div class="ex-rv" id="exRv">'+pool.map(function(x,i){var me=ans[i]!=null?opts[i][ans[i]]:null,right=me===x.a;
+        return '<div class="it '+(right?'ok':'no')+'"><p>Câu '+(i+1)+'. '+esc(x.q)+'</p>'+(right?'<div class="c">✓ '+esc(x.a)+'</div>':
+          '<div class="y">✗ Bạn chọn: '+(me?esc(me):'<i>Bỏ trống</i>')+'</div><div class="c">✓ Đáp án đúng: '+esc(x.a)+'</div>')+'</div>';}).join('')+'</div>';
+    exBox.querySelector('#exAgain').addEventListener('click',exIntro);
+    exBox.querySelector('#exWrong').addEventListener('click',function(){var on=this.getAttribute('data-on')!=='1';this.setAttribute('data-on',on?'1':'0');this.textContent=on?'Xem tất cả câu':'Chỉ xem câu sai';
+      document.querySelectorAll('#exRv .it.ok').forEach(function(d){d.style.display=on?'none':'';});});
+    window.scrollTo({top:document.getElementById('m-ex').offsetTop-90,behavior:'smooth'});
+  }
+  draw();
 }
 
 paint();
