@@ -8,17 +8,17 @@ a{color:#0043D2}
 
 /* Header */
 .sh{position:sticky;top:0;z-index:30;background:#FFFFFF;border-bottom:1px solid #E3EAF7;box-shadow:0 2px 12px rgba(10,42,138,.08)}
-.sh-in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sh-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sh-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .sh-logo img{width:44px;height:44px;border-radius:50%}
 .sh-logo span{display:flex;flex-direction:column;line-height:1.25}
 .sh-logo small{font-weight:700;font-size:13px;color:#0043D2}
 .sh-logo b{font-weight:800;font-size:19px;color:#0043D2}
-.sh-nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+.sh-nav{display:flex;gap:24px;font-size:15px;font-weight:600}
 .sh-nav a{text-decoration:none;color:#0B1B4D;white-space:nowrap}
 .sh-nav a:hover{color:#0043D2}
 .sh-nav a.on{color:#0043D2;box-shadow:inset 0 -2px 0 #0043D2}
-.sh-cta{background:#0043D2;color:#FFFFFF !important;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;white-space:nowrap}
+.sh-cta{background:#0043D2;color:#FFFFFF !important;text-decoration:none;font-weight:700;font-size:16px;padding:0 22px;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 
 /* Footer */
 .sf{background:#0A2A8A;color:#DCE6FF;margin-top:64px}
@@ -108,3 +108,19 @@ a{color:#0043D2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
 .viewer img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* Nút nổi Messenger + Zalo */
+.fab{position:fixed;right:20px;bottom:24px;z-index:45;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.fab a{position:relative;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;color:#FFFFFF;text-decoration:none;box-shadow:0 8px 22px rgba(10,42,138,.35);animation:fabBounce 3.2s ease-in-out infinite}
+.fab a:nth-child(2){animation-delay:1.6s}
+.fab a::before{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;z-index:-1;animation:fabPulse 1.8s ease-out infinite}
+.fab .fab-msg{background:linear-gradient(135deg,#00B2FF 0%,#006AFF 55%,#A033FF 100%)}
+.fab .fab-zalo{background:#0068FF;font-family:'Inter',system-ui,sans-serif;font-weight:800;font-size:15px;letter-spacing:.2px}
+.fab .fab-dot{position:absolute;top:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:#FF3B30;border:2px solid #FFFFFF;color:#FFFFFF;font:800 10px/14px 'Inter',system-ui,sans-serif;text-align:center}
+.fab .fab-tip{position:absolute;right:72px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#0B1B4D;color:#FFFFFF;font:700 13px/1 'Inter',system-ui,sans-serif;padding:9px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab a:hover .fab-tip,.fab a:focus-visible .fab-tip{opacity:1}
+.fab a:hover{animation-play-state:paused;transform:scale(1.08)}
+@keyframes fabPulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.7);opacity:0}}
+@keyframes fabBounce{0%,70%,100%{transform:translateY(0) rotate(0)}76%{transform:translateY(-8px) rotate(-8deg)}82%{transform:translateY(0) rotate(8deg)}88%{transform:translateY(-4px) rotate(-4deg)}94%{transform:translateY(0) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.fab a,.fab a::before{animation:none}}
+
