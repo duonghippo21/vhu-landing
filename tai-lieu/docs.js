@@ -7,6 +7,6 @@ window.MH_DOCS = [
     type: 'Tiểu luận',
     pages: 35,
     year: 2025,
-    cover: '/assets/docs/bbdg/cover.webp'
+    cover: '/assets/docs/tl-bbdg/cover.webp'
   }
 ];
