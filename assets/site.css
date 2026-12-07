@@ -1,6 +1,8 @@
 /* Giao diện chung cho các trang con (Tài liệu...) */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+button,input,textarea,select{font-family:inherit}
+button:focus:not(:focus-visible){outline:none}
 body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#0B1B4D;background:#FFFFFF;line-height:1.5}
 img{max-width:100%;display:block}
 a{color:#0043D2}
