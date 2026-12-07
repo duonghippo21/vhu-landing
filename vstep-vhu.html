@@ -232,10 +232,19 @@ document.head.appendChild(j);})();
   [].forEach.call(document.querySelectorAll('.ct-cta'),function(a){a.addEventListener('click',function(){var r=document.querySelector('#leadForm [name=course][value="'+a.getAttribute('data-course')+'"]');if(r)r.checked=true;});});
   /* bảng điểm: nút trái/phải + phóng to */
   var tr=document.querySelector('.vd-track');
-  [].forEach.call(document.querySelectorAll('.vd-nav'),function(b){b.addEventListener('click',function(){tr.scrollBy({left:(+b.getAttribute('data-dir'))*(tr.clientWidth*0.8),behavior:'smooth'});});});
+  /* tự lướt liên tục: nhân đôi bảng điểm để chạy vòng, dừng khi rê chuột / chạm / phóng to */
+  var orig=[].slice.call(tr.children);orig.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('button').forEach(function(x){x.tabIndex=-1;});tr.appendChild(c);});
+  var paused=false,hold=0,last=0,pos=0,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function half(){return tr.scrollWidth/2;}
+  function loop(t){if(last&&!paused&&!reduce&&Date.now()>hold){pos+=(t-last)*0.04;if(pos>=half())pos-=half();tr.scrollLeft=pos;}else{pos=tr.scrollLeft;}last=t;requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+  tr.addEventListener('mouseenter',function(){paused=true;});tr.addEventListener('mouseleave',function(){paused=false;});
+  tr.addEventListener('touchstart',function(){hold=Date.now()+4000;},{passive:true});tr.addEventListener('wheel',function(){hold=Date.now()+3000;},{passive:true});
+  tr.addEventListener('scroll',function(){if(tr.scrollLeft>=half()&&Date.now()<=hold){tr.scrollLeft-=half();}},{passive:true});
+  [].forEach.call(document.querySelectorAll('.vd-nav'),function(b){b.addEventListener('click',function(){hold=Date.now()+3000;var d=(+b.getAttribute('data-dir'))*(tr.clientWidth*0.8);if(d<0&&tr.scrollLeft+d<0)tr.scrollLeft+=half();tr.scrollBy({left:d,behavior:'smooth'});});});
   var box=document.getElementById('vdBox'),img=document.getElementById('vdImg');
-  [].forEach.call(document.querySelectorAll('.vd-zoom'),function(z){z.addEventListener('click',function(){var i=z.querySelector('img');img.src=i.src;img.alt=i.alt;box.hidden=false;});});
-  function close(){box.hidden=true;}
+  [].forEach.call(document.querySelectorAll('.vd-zoom'),function(z){z.addEventListener('click',function(){var i=z.querySelector('img');img.src=i.src;img.alt=i.alt;box.hidden=false;paused=true;});});
+  function close(){box.hidden=true;paused=false;}
   document.getElementById('vdClose').addEventListener('click',close);box.addEventListener('click',function(e){if(e.target===box)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   /* form đăng ký */
