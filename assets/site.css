@@ -107,3 +107,4 @@ a{color:#0043D2}
  .lib-share{padding:20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+.viewer img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
