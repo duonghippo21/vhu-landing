@@ -126,3 +126,6 @@ a{color:#0043D2}
 @keyframes fabBounce{0%,70%,100%{transform:translateY(0) rotate(0)}76%{transform:translateY(-8px) rotate(-8deg)}82%{transform:translateY(0) rotate(8deg)}88%{transform:translateY(-4px) rotate(-4deg)}94%{transform:translateY(0) rotate(0)}}
 @media (prefers-reduced-motion:reduce){.fab a,.fab a::before{animation:none}}
 
+
+.nav-dd{position:relative}.nav-dd-t span{font-size:11px;margin-left:2px}.nav-dd-m{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:230px;background:#FFFFFF;border:1px solid #E3EAF7;border-radius:16px;box-shadow:0 16px 36px rgba(10,42,138,.18);padding:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s;z-index:40}.nav-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}.nav-dd:hover .nav-dd-m,.nav-dd:focus-within .nav-dd-m{opacity:1;visibility:visible;transform:translate(-50%,4px)}.nav-dd-m a{display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#0B1B4D !important;font-size:15px}.nav-dd-m a:hover{background:#F3F7FF}.nav-dd-m b{font-weight:800}.nav-dd-m span{grid-column:2;font-size:12.5px;color:#5A6785;font-weight:500}.nav-dd-m a.on{background:#E3ECFF}
+.sh-nav{align-items:center}

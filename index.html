@@ -282,6 +282,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .ct-price tr.ct-orig th,.ct-price tr.ct-orig td{color:#7A869F;font-weight:500}
 .ct-price tr.ct-orig s{text-decoration-thickness:1.5px;text-decoration-color:#E0464A}
 .ct-share{margin:6px 0 14px;background:#FFF6DA;border:1px dashed #F2B705;border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#5B4300}
+.nav-dd{position:relative}.nav-dd-t span{font-size:11px;margin-left:2px}.nav-dd-m{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:230px;background:#FFFFFF;border:1px solid #E3EAF7;border-radius:16px;box-shadow:0 16px 36px rgba(10,42,138,.18);padding:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s;z-index:40}.nav-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}.nav-dd:hover .nav-dd-m,.nav-dd:focus-within .nav-dd-m{opacity:1;visibility:visible;transform:translate(-50%,4px)}.nav-dd-m a{display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#0B1B4D !important;font-size:15px}.nav-dd-m a:hover{background:#F3F7FF}.nav-dd-m b{font-weight:800}.nav-dd-m span{grid-column:2;font-size:12.5px;color:#5A6785;font-weight:500}.nav-dd-m a.on{background:#E3ECFF}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -442,7 +443,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 </div>
 <nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 600">
 <a href="#chuan-dau-ra" style="text-decoration: none; color: #0B1B4D">Chuẩn đầu ra VHU</a>
-<a href="#chi-tiet" style="text-decoration: none; color: #0B1B4D">Khóa học</a>
+<div class="nav-dd"><a href="#chi-tiet" class="nav-dd-t" aria-haspopup="true" style="text-decoration: none; color: #0B1B4D">Khóa học <span aria-hidden="true">▾</span></a><div class="nav-dd-m"><a href="/mos-vhu">💻 <b>MOS</b><span>Word + Excel 700</span></a><a href="/toeic-vhu">🎧 <b>TOEIC</b><span>Nghe - Đọc 450</span></a><a href="/vstep-vhu">🗣️ <b>VSTEP</b><span>B1 · Bậc 3/6</span></a></div></div>
 <a href="#vinh-danh" style="text-decoration: none; color: #0B1B4D">Vinh danh</a>
 <a href="#co-so" style="text-decoration: none; color: #0B1B4D">Cơ sở</a>
 <a href="/tai-lieu" style="text-decoration: none; color: #0B1B4D">Tài liệu Đại học</a>
@@ -535,7 +536,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <div style="font-size: 14px; color: #3A4A6B">Nhóm 3: 770.000đ · Cá nhân: 850.000đ</div>
 </div>
 <a href="#dang-ky" style="background: #0043D2; color: #FFFFFF; text-decoration: none; font-weight: 700; text-align: center; padding: 14px; border-radius: 999px">Giữ chỗ lớp MOS</a>
-<a href="#chi-tiet" class="see-more" data-tab="ct-tab-mos">Xem lộ trình &amp; quyền lợi →</a>
+<a href="/mos-vhu" class="see-more">Xem lộ trình &amp; quyền lợi →</a>
 </div>
 
 <!-- TOEIC -->
@@ -545,7 +546,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <div style="font-size: 15px; line-height: 1.6; color: #3A4A6B">Test đầu vào để biết cần học từ đâu. Học tới hết Trung cấp 500+ là dư chuẩn 450 của VHU.</div>
 <div style="margin-top: auto; background: #F3F7FF; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 132px; box-sizing: border-box"><div style="font-size: 14px; color: #3A4A6B">Trung cấp 500+ · 30 buổi · Offline</div><div style="font-size: 14px; color: #5A6785">Học phí gốc <s>3.500.000đ</s></div><div style="font-size: 26px; font-weight: 800; color: #0043D2; white-space: nowrap">chỉ từ 2.450.000đ</div><div style="font-size: 14px; color: #3A4A6B">Cơ bản 350+: từ 2.750.000đ</div></div>
 <a href="#dang-ky" style="background: #0043D2; color: #FFFFFF; text-decoration: none; font-weight: 700; text-align: center; padding: 14px; border-radius: 999px">Đăng ký test TOEIC</a>
-<a href="#chi-tiet" class="see-more" data-tab="ct-tab-toeic">Xem lộ trình &amp; quyền lợi →</a>
+<a href="/toeic-vhu" class="see-more">Xem lộ trình &amp; quyền lợi →</a>
 </div>
 
 <!-- VSTEP -->
@@ -559,7 +560,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <div style="font-size: 14px; color: #3A4A6B">Online 2.050.000đ · Offline 2.450.000đ</div>
 </div>
 <a href="#dang-ky" style="background: #0043D2; color: #FFFFFF; text-decoration: none; font-weight: 700; text-align: center; padding: 14px; border-radius: 999px">Giữ chỗ lớp VSTEP B1</a>
-<a href="#chi-tiet" class="see-more" data-tab="ct-tab-vstep">Xem lộ trình &amp; quyền lợi →</a>
+<a href="/vstep-vhu" class="see-more">Xem lộ trình &amp; quyền lợi →</a>
 </div>
 </div>
 <p class="swipe-hint" aria-hidden="true">Vuốt ngang để xem 3 khóa →</p>
@@ -798,7 +799,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 <footer style="background: #0A2A8A; color: #DCE6FF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
 <div style="display: flex; align-items: center; gap: 12px"><img src="assets/logo-tron-192.webp" alt="Logo Mini Hippo" style="width: 40px; height: 40px; border-radius: 50%"><div style="font-size: 17px; font-weight: 800; color: #FFFFFF">Trung tâm Ngoại ngữ Tin học Mini Hippo</div></div>
-<div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px"><div>Hotline / Zalo: <a href="tel:0868390700" style="color: #FFFFFF; font-weight: 700; text-decoration: none">0868 390 700</a></div><div>📚 <a href="/tai-lieu" style="color: #FFFFFF; font-weight: 700">Tài liệu Đại học cho sinh viên VHU</a> - xem miễn phí</div><div>Kênh tư vấn tại VHU: <a href="https://www.facebook.com/vhutailieumostoeic/" target="_blank" rel="noopener" style="color: #FFFFFF; font-weight: 700">VHU - Tài Liệu - MOS &amp; TOEIC</a></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px"><div>Hotline / Zalo: <a href="tel:0868390700" style="color: #FFFFFF; font-weight: 700; text-decoration: none">0868 390 700</a></div><div>🎓 Khóa học: <a href="/mos-vhu" style="color: #FFFFFF; font-weight: 700">MOS VHU</a> · <a href="/toeic-vhu" style="color: #FFFFFF; font-weight: 700">TOEIC VHU</a> · <a href="/vstep-vhu" style="color: #FFFFFF; font-weight: 700">VSTEP VHU</a></div><div>📚 <a href="/tai-lieu" style="color: #FFFFFF; font-weight: 700">Tài liệu Đại học cho sinh viên VHU</a> - xem miễn phí</div><div>Kênh tư vấn tại VHU: <a href="https://www.facebook.com/vhutailieumostoeic/" target="_blank" rel="noopener" style="color: #FFFFFF; font-weight: 700">VHU - Tài Liệu - MOS &amp; TOEIC</a></div></div>
 </div>
 </footer>
 </div>
