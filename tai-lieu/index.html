@@ -71,7 +71,7 @@
 <a class="fab-zalo" href="https://zalo.me/0868390700" target="_blank" rel="noopener" aria-label="Nhắn Zalo với Mini Hippo">Zalo<span class="fab-tip">Nhắn Zalo</span></a>
 </div>
 
-<script src="/tai-lieu/docs.js"></script>
+<script src="/tai-lieu/docs.js?v=2"></script>
 <script>
 (function(){
   var docs=window.MH_DOCS||[],grid=document.getElementById('grid'),q=document.getElementById('q'),chips=document.getElementById('chips'),empty=document.getElementById('empty'),cur='Tất cả';
@@ -84,7 +84,7 @@
   function render(){
     var k=norm(q.value.trim());
     var list=docs.filter(function(d){return (cur==='Tất cả'||d.type===cur)&&(!k||norm(d.title+' '+d.subject+' '+d.type).indexOf(k)>=0);});
-    grid.innerHTML=list.map(function(d){return '<a class="doc" href="/tai-lieu/'+d.slug+'"><div class="doc-cover"><img src="'+d.cover+'" alt="" loading="lazy"></div><div class="doc-b"><span class="doc-sub">'+esc(d.subject)+'</span><h3>'+esc(d.title)+'</h3><div class="doc-meta"><span>📄 '+esc(d.type)+'</span><span>'+d.pages+' trang</span><span>'+d.year+'</span></div></div></a>';}).join('');
+    grid.innerHTML=list.map(function(d){return '<a class="doc" href="/tai-lieu/'+d.slug+'"><div class="doc-cover"><img src="'+d.cover+'" alt="" loading="lazy"></div><div class="doc-b"><span class="doc-sub">'+esc(d.subject)+'</span><h3>'+esc(d.title)+'</h3><div class="doc-meta">'+(d.meta||[]).map(function(m){return '<span>'+esc(m)+'</span>';}).join('')+'</div></div></a>';}).join('');
     empty.hidden=list.length>0;
   }
   render();
