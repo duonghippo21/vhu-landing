@@ -8,6 +8,8 @@
 <script>
 window.dataLayer=window.dataLayer||[];
 (function(){var GTM_ID='',GA4_ID='G-BYRH6X4XJF';
+/* ?noga=1 : tắt đếm trên trình duyệt này (máy nội bộ), ?noga=0 : bật lại */
+try{var q=location.search.match(/[?&]noga=([01])/);if(q){if(q[1]==='1')localStorage.setItem('mh_noga','1');else localStorage.removeItem('mh_noga');}if(localStorage.getItem('mh_noga')==='1'){window.gtag=function(){};window.track=function(){};return;}}catch(e){}
 var useGtm=/^GTM-[A-Z0-9]+$/.test(GTM_ID);
 window.gtag=function(){dataLayer.push(arguments);};
 window.track=function(ev,p){p=p||{};if(useGtm){var o={event:ev};for(var k in p)o[k]=p[k];dataLayer.push(o);}else gtag('event',ev,p);};

@@ -1,6 +1,7 @@
 /* GA4 + sự kiện cho các trang con (trang chủ có bản inline riêng) */
 window.dataLayer=window.dataLayer||[];
 (function(){var GA4_ID='G-BYRH6X4XJF';
+try{var q=location.search.match(/[?&]noga=([01])/);if(q){if(q[1]==='1')localStorage.setItem('mh_noga','1');else localStorage.removeItem('mh_noga');}if(localStorage.getItem('mh_noga')==='1'){window.gtag=function(){};window.track=function(){};return;}}catch(e){}
 window.gtag=function(){dataLayer.push(arguments);};
 window.track=function(ev,p){gtag('event',ev,p||{});};
 gtag('js',new Date());gtag('config',GA4_ID);
