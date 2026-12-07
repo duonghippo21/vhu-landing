@@ -129,3 +129,18 @@ a{color:#0043D2}
 
 .nav-dd{position:relative}.nav-dd-t span{font-size:11px;margin-left:2px}.nav-dd-m{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:230px;background:#FFFFFF;border:1px solid #E3EAF7;border-radius:16px;box-shadow:0 16px 36px rgba(10,42,138,.18);padding:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s;z-index:40}.nav-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}.nav-dd:hover .nav-dd-m,.nav-dd:focus-within .nav-dd-m{opacity:1;visibility:visible;transform:translate(-50%,4px)}.nav-dd-m a{display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#0B1B4D !important;font-size:15px}.nav-dd-m a:hover{background:#F3F7FF}.nav-dd-m b{font-weight:800}.nav-dd-m span{grid-column:2;font-size:12.5px;color:#5A6785;font-weight:500}.nav-dd-m a.on{background:#E3ECFF}
 .sh-nav{align-items:center}
+
+.ft{background:#0A2A8A;color:#C9D6F5;font-family:'Inter',system-ui,sans-serif;margin-top:0}
+.ft-in{max-width:1200px;margin:0 auto;padding:48px 24px 32px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.3fr);gap:32px}
+.ft-logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:12px}
+.ft-logo img{width:44px;height:44px;border-radius:50%;background:#FFFFFF}
+.ft-logo span{display:flex;flex-direction:column;line-height:1.25}.ft-logo small{font-size:12.5px;font-weight:600;color:#C9D6F5}.ft-logo b{font-size:19px;font-weight:800;color:#FFFFFF}
+.ft-brand p{margin:0 0 14px;font-size:14px;line-height:1.65;max-width:340px}
+.ft-call{display:inline-flex;align-items:center;gap:6px;background:#FFC72C;color:#0B1B4D !important;font-weight:800;font-size:15px;padding:9px 16px;border-radius:999px;text-decoration:none}
+.ft-col{display:flex;flex-direction:column;gap:10px}
+.ft-col h3{margin:4px 0 4px;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#FFC72C}
+.ft-col a{color:#E6EDFF !important;text-decoration:none;font-size:14.5px;line-height:1.45}
+.ft-col a:hover{color:#FFFFFF !important;text-decoration:underline}
+.ft-bot{border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:13px;color:#9FB2E3;padding:16px 24px}
+@media (max-width:900px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media (max-width:520px){.ft-in{grid-template-columns:1fr;gap:24px;padding:36px 20px 24px}}

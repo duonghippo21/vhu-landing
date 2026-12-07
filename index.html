@@ -283,6 +283,20 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .ct-price tr.ct-orig s{text-decoration-thickness:1.5px;text-decoration-color:#E0464A}
 .ct-share{margin:6px 0 14px;background:#FFF6DA;border:1px dashed #F2B705;border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#5B4300}
 .nav-dd{position:relative}.nav-dd-t span{font-size:11px;margin-left:2px}.nav-dd-m{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:230px;background:#FFFFFF;border:1px solid #E3EAF7;border-radius:16px;box-shadow:0 16px 36px rgba(10,42,138,.18);padding:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s;z-index:40}.nav-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}.nav-dd:hover .nav-dd-m,.nav-dd:focus-within .nav-dd-m{opacity:1;visibility:visible;transform:translate(-50%,4px)}.nav-dd-m a{display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#0B1B4D !important;font-size:15px}.nav-dd-m a:hover{background:#F3F7FF}.nav-dd-m b{font-weight:800}.nav-dd-m span{grid-column:2;font-size:12.5px;color:#5A6785;font-weight:500}.nav-dd-m a.on{background:#E3ECFF}
+.ft{background:#0A2A8A;color:#C9D6F5;font-family:'Inter',system-ui,sans-serif;margin-top:0}
+.ft-in{max-width:1200px;margin:0 auto;padding:48px 24px 32px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.3fr);gap:32px}
+.ft-logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:12px}
+.ft-logo img{width:44px;height:44px;border-radius:50%;background:#FFFFFF}
+.ft-logo span{display:flex;flex-direction:column;line-height:1.25}.ft-logo small{font-size:12.5px;font-weight:600;color:#C9D6F5}.ft-logo b{font-size:19px;font-weight:800;color:#FFFFFF}
+.ft-brand p{margin:0 0 14px;font-size:14px;line-height:1.65;max-width:340px}
+.ft-call{display:inline-flex;align-items:center;gap:6px;background:#FFC72C;color:#0B1B4D !important;font-weight:800;font-size:15px;padding:9px 16px;border-radius:999px;text-decoration:none}
+.ft-col{display:flex;flex-direction:column;gap:10px}
+.ft-col h3{margin:4px 0 4px;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#FFC72C}
+.ft-col a{color:#E6EDFF !important;text-decoration:none;font-size:14.5px;line-height:1.45}
+.ft-col a:hover{color:#FFFFFF !important;text-decoration:underline}
+.ft-bot{border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:13px;color:#9FB2E3;padding:16px 24px}
+@media (max-width:900px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media (max-width:520px){.ft-in{grid-template-columns:1fr;gap:24px;padding:36px 20px 24px}}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -796,11 +810,18 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 </section>
 
 <!-- FOOTER -->
-<footer style="background: #0A2A8A; color: #DCE6FF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
-<div style="display: flex; align-items: center; gap: 12px"><img src="assets/logo-tron-192.webp" alt="Logo Mini Hippo" style="width: 40px; height: 40px; border-radius: 50%"><div style="font-size: 17px; font-weight: 800; color: #FFFFFF">Trung tâm Ngoại ngữ Tin học Mini Hippo</div></div>
-<div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px"><div>Hotline / Zalo: <a href="tel:0868390700" style="color: #FFFFFF; font-weight: 700; text-decoration: none">0868 390 700</a></div><div>🎓 Khóa học: <a href="/mos-vhu" style="color: #FFFFFF; font-weight: 700">MOS VHU</a> · <a href="/toeic-vhu" style="color: #FFFFFF; font-weight: 700">TOEIC VHU</a> · <a href="/vstep-vhu" style="color: #FFFFFF; font-weight: 700">VSTEP VHU</a></div><div>📚 <a href="/tai-lieu" style="color: #FFFFFF; font-weight: 700">Tài liệu Đại học cho sinh viên VHU</a> - xem miễn phí</div><div>Kênh tư vấn tại VHU: <a href="https://www.facebook.com/vhutailieumostoeic/" target="_blank" rel="noopener" style="color: #FFFFFF; font-weight: 700">VHU - Tài Liệu - MOS &amp; TOEIC</a></div></div>
+<footer class="ft">
+<div class="ft-in">
+<div class="ft-brand">
+<a href="/" class="ft-logo"><img src="/assets/logo-tron-192.webp" alt="Logo Mini Hippo" width="44" height="44"><span><small>Trung tâm Ngoại ngữ Tin học</small><b>Mini Hippo</b></span></a>
+<p>Luyện thi MOS, TOEIC, VSTEP đúng chuẩn đầu ra cho sinh viên Đại học Văn Hiến. Cơ sở Tân Phú cách VHU dưới 1 km.</p>
+<a class="ft-call" href="tel:0868390700">📞 0868 390 700</a>
 </div>
+<div class="ft-col"><h3>Khóa học</h3><a href="/mos-vhu">MOS VHU</a><a href="/toeic-vhu">TOEIC VHU</a><a href="/vstep-vhu">VSTEP VHU</a></div>
+<div class="ft-col"><h3>Tài liệu Đại học</h3><a href="/tai-lieu">Thư viện tài liệu</a><a href="/tai-lieu/on-tap-lich-su-dang">Ôn tập Lịch sử Đảng</a><a href="/tai-lieu/tieu-luan-bat-binh-dang-gioi">Tiểu luận tham khảo</a></div>
+<div class="ft-col"><h3>Liên hệ</h3><a href="https://zalo.me/0868390700" target="_blank" rel="noopener">Zalo: 0868 390 700</a><a href="https://www.facebook.com/vhutailieumostoeic/" target="_blank" rel="noopener">Fanpage VHU - Tài Liệu - MOS &amp; TOEIC</a><a href="/#co-so">Hệ thống 5 cơ sở</a></div>
+</div>
+<div class="ft-bot">© 2026 Trung tâm Ngoại ngữ Tin học Mini Hippo</div>
 </footer>
 </div>
 <div class="fab" aria-label="Nhắn tin tư vấn">
