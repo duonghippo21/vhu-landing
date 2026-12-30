@@ -53,7 +53,7 @@ input,select{font:inherit}
 .hx-big{font-weight:800;color:#2F6BF5;background:linear-gradient(100deg,#0A3BC9 0%,#2F6BF5 45%,#6FA0FF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.14em 0 .06em;font-size:clamp(40px,8.6vw,124px);line-height:1;letter-spacing:-.04em;margin:18px 0 0;white-space:nowrap}@media (max-width:600px){.hx-big{font-size:15vw;line-height:1.02}.hx-v{display:block}}
 .hx-stage{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,480px) minmax(250px,1fr);align-items:center;gap:20px;margin-top:-56px;position:relative;z-index:1}
 .hx-art{width:100%;max-width:500px;margin:0 auto}
-.hx-card{justify-self:start;position:relative;text-align:left;border:1.5px solid #2F6BF5;background:rgba(255,255,255,.55);padding:22px 22px 26px;max-width:280px;margin-top:40px}
+.hx-card{border-radius:16px;justify-self:start;position:relative;text-align:left;border:1.5px solid #2F6BF5;background:rgba(255,255,255,.55);padding:22px 22px 26px;max-width:280px;margin-top:40px}
 .hx-card h1{margin:0 0 8px;font-size:20px;line-height:1.35;font-weight:800;color:#0A2A8A}
 .hx-card p{margin:0;font-size:14px;line-height:1.55;color:#4A5878}
 .hx-ico{position:absolute;right:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:#FFFFFF;border:1.5px solid #2F6BF5;color:#2F6BF5;display:grid;place-items:center;box-shadow:0 0 0 6px #FFFFFF}
@@ -326,8 +326,8 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 body.dev{--dv:#2F6BF5;--dvd:#0A3BC9;--ln:#DCE6F8}
 body.dev section{position:relative}
 body.dev section h2{background:linear-gradient(100deg,var(--dvd),var(--dv) 55%,#6FA0FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em;font-size:clamp(28px,3.6vw,42px)!important;line-height:1.15!important}
-body.dev [style*="background: #E3ECFF"][style*="999px"],body.dev [style*="background: #FFC72C"][style*="999px"],body.dev [style*="background:#FFC72C"][style*="999px"],body.dev .tm-pill,body.dev .ct-badge{background:transparent!important;border:1.5px solid var(--dv)!important;color:var(--dv)!important;border-radius:4px!important;letter-spacing:.6px;box-shadow:none!important}
-body.dev [style*="background: #FFC72C"][style*="border-radius: 8px"]{background:var(--dv)!important;color:#FFFFFF!important;border-radius:4px!important}
+body.dev [style*="background: #E3ECFF"][style*="999px"],body.dev [style*="background: #FFC72C"][style*="999px"],body.dev [style*="background:#FFC72C"][style*="999px"],body.dev .tm-pill,body.dev .ct-badge{background:transparent!important;border:1.5px solid var(--dv)!important;color:var(--dv)!important;border-radius:6px!important;letter-spacing:.6px;box-shadow:none!important}
+body.dev [style*="background: #FFC72C"][style*="border-radius: 8px"]{background:var(--dv)!important;color:#FFFFFF!important;border-radius:6px!important}
 /* dải 3 chứng chỉ: nền xanh */
 body.dev section[style*="background: #0043D2; color: #FFFFFF"]{background:linear-gradient(100deg,#0A3BC9,#2F6BF5 60%,#4F86FF)!important}
 @media(min-width:800px){body.dev section[style*="background: #0043D2; color: #FFFFFF"]>div>div+div{border-left:1px solid rgba(255,255,255,.35);padding-left:24px}}
@@ -338,49 +338,49 @@ body.dev #chuan-dau-ra .cd-card+.cd-card>div:last-child{color:#DCE6FF!important}
 body.dev #chuan-dau-ra .cd-card+.cd-card .or-box{background:#FFFFFF;border:0}
 body.dev #chuan-dau-ra .cd-card+.cd-card .or-mid::before{border-color:rgba(255,255,255,.5)!important}
 body.dev #chuan-dau-ra .cd-card+.cd-card .or-mid span{background:#2F6BF5;color:#FFFFFF;border-color:#FFFFFF;box-shadow:0 0 0 4px #2F6BF5}
-body.dev #chuan-dau-ra .cd-card{background:#FFFFFF!important;color:#0B1B4D!important;border:1.5px solid var(--dv);border-radius:6px!important}
+body.dev #chuan-dau-ra .cd-card{background:#FFFFFF!important;color:#0B1B4D!important;border:1.5px solid var(--dv);border-radius:16px!important}
 body.dev #chuan-dau-ra .cd-card>div:first-child{color:var(--dv)!important;letter-spacing:.6px}
 body.dev #chuan-dau-ra .cd-card>div:last-child{color:#5A6785!important}
-body.dev .or-box{box-shadow:none;border:1px solid var(--ln);border-radius:4px;background:#F8FAFF}
+body.dev .or-box{box-shadow:none;border:1px solid var(--ln);border-radius:10px;background:#F8FAFF}
 body.dev .or-mid::before{border-color:var(--ln)!important}
 body.dev .or-mid span{background:#FFFFFF;color:var(--dv);border:1.5px solid var(--dv);box-shadow:0 0 0 4px #FFFFFF}
 /* thẻ khóa học */
-body.dev .course-grid>div{border:1.5px solid var(--ln)!important;border-radius:6px!important;transition:border-color .2s}
+body.dev .course-grid>div{border:1.5px solid var(--ln)!important;border-radius:16px!important;transition:border-color .2s}
 body.dev .course-grid>div:hover{border-color:var(--dv)!important}
-body.dev .course-grid [style*="background: #F3F7FF"]{background:#FFFFFF!important;border:1px dashed var(--ln);border-radius:4px!important}
+body.dev .course-grid [style*="background: #F3F7FF"]{background:#FFFFFF!important;border:1px dashed var(--ln);border-radius:10px!important}
 body.dev .course-grid h3{color:var(--dv)!important}
 body.dev a[href="#dang-ky"][style*="background: #0043D2"]{background:var(--dv)!important}
 /* chi tiết khóa */
 body.dev #chi-tiet{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
-body.dev .ct-main,body.dev .ct-side{border:1.5px solid var(--ln);border-radius:6px}
-body.dev .ct-tab{border-radius:4px;border:1.5px solid var(--ln)}
+body.dev .ct-main,body.dev .ct-side{border:1.5px solid var(--ln);border-radius:16px}
+body.dev .ct-tab{border-radius:8px;border:1.5px solid var(--ln)}
 body.dev .ct-tab[aria-selected="true"]{background:var(--dv);border-color:var(--dv)}
 /* vinh danh: nền xanh */
 body.dev #vinh-danh{background:linear-gradient(120deg,#0A3BC9,#2F6BF5 70%,#4F86FF)!important}
 body.dev #vinh-danh h2{background:none;-webkit-text-fill-color:#FFFFFF;color:#FFFFFF!important}
 body.dev #vinh-danh [style*="background: #FFC72C"]{border-color:#FFFFFF!important;color:#FFFFFF!important}
-body.dev .vd-tab{border-radius:4px;border-width:1.5px}
+body.dev .vd-tab{border-radius:8px;border-width:1.5px}
 body.dev .vd-tab[aria-selected="true"]{background:#FFFFFF;border-color:#FFFFFF;color:#2F6BF5}
 body.dev .vd-nav{border-width:1.5px}
 body.dev .vd-nav:hover{color:#2F6BF5}
 body.dev #vinh-danh::after{background-image:radial-gradient(#FFFFFF 2.6px,transparent 3px)!important}
 /* cảm nhận, cơ sở, tài liệu */
-body.dev .tm-card{border-radius:6px}
-body.dev .tm-cta{background:linear-gradient(100deg,#0A3BC9,#2F6BF5);border:0;border-radius:8px}
+body.dev .tm-card{border-radius:16px}
+body.dev .tm-cta{background:linear-gradient(100deg,#0A3BC9,#2F6BF5);border:0;border-radius:18px}
 body.dev .tm-cta h3{color:#FFFFFF}body.dev .tm-cta p{color:#DCE6FF}
 body.dev .tm-cta a{background:#FFFFFF;color:#2F6BF5;box-shadow:none}
 body.dev #co-so{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
-body.dev .cs-card{border-radius:6px;box-shadow:none}
-body.dev .cs-badge{background:#FFFFFF;color:var(--dv);border:1.5px solid var(--dv);border-radius:4px;box-shadow:none}
+body.dev .cs-card{border-radius:16px;box-shadow:none}
+body.dev .cs-badge{background:#FFFFFF;color:var(--dv);border:1.5px solid var(--dv);border-radius:10px;box-shadow:none}
 body.dev .cs-badge b,body.dev .cs-badge svg{color:var(--dv)}
 body.dev #tai-lieu-teaser{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
-body.dev #tai-lieu-teaser a[style*="border-radius:18px"]{border-radius:6px!important}
-body.dev .fq-item{border-radius:6px!important}
+body.dev #tai-lieu-teaser a[style*="border-radius:18px"]{border-radius:16px!important}
+body.dev .fq-item{border-radius:16px!important}
 /* form: nền xanh */
 body.dev #dang-ky{background:linear-gradient(120deg,#0A3BC9,#2F6BF5 65%,#4F86FF)!important}
 body.dev #dang-ky h2{font-size:clamp(28px,3vw,38px)!important;background:none;-webkit-text-fill-color:#FFFFFF;color:#FFFFFF!important}
 body.dev #dang-ky [style*="background: #FFC72C"]{border-color:#FFFFFF!important;color:#FFFFFF!important}
-body.dev .lf{border:0;border-radius:8px;box-shadow:0 18px 40px rgba(5,20,80,.25)}
+body.dev .lf{border:0;border-radius:18px;box-shadow:0 18px 40px rgba(5,20,80,.25)}
 body.dev #dang-ky::after{background-image:radial-gradient(#FFFFFF 2.6px,transparent 3px)!important}
 /* chấm trang trí góc */
 body.dev #chuan-dau-ra::after,body.dev #vinh-danh::after,body.dev #dang-ky::after,body.dev #chi-tiet::after{content:"";position:absolute;width:36px;height:24px;background-image:radial-gradient(var(--dv) 2.6px,transparent 3px);background-size:12px 12px;opacity:.9;pointer-events:none}
