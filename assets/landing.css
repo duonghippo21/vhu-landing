@@ -331,8 +331,6 @@ body.dev .tm-cta h3{color:#FFFFFF}body.dev .tm-cta p{color:#DCE6FF}
 body.dev .tm-cta a{background:#FFFFFF;color:#2F6BF5;box-shadow:none}
 body.dev #co-so{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
 body.dev .cs-card{border-radius:16px;box-shadow:none}
-body.dev .cs-badge{background:#FFFFFF;color:var(--dv);border:1.5px solid var(--dv);border-radius:10px;box-shadow:none}
-body.dev .cs-badge b,body.dev .cs-badge svg{color:var(--dv)}
 body.dev #tai-lieu-teaser{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
 body.dev #tai-lieu-teaser a[style*="border-radius:18px"]{border-radius:16px!important}
 body.dev .fq-item{border-radius:16px!important}
