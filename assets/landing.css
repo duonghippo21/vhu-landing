@@ -6,7 +6,7 @@ header{position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(10,42,138,.08
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a{color:#0043D2}a:hover{color:#0A2A8A}
 input,select{font:inherit}
-.gridbg{background-color:#F8F8F8;background-image:linear-gradient(#EDEDED 1px,transparent 1px),linear-gradient(90deg,#EDEDED 1px,transparent 1px);background-size:36px 36px}
+.gridbg{background-color:#F8F8F8}
 
 html{scroll-behavior:smooth}
 *{box-sizing:border-box}
