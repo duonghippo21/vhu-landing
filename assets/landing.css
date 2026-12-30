@@ -185,6 +185,7 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .ct-facts{margin:0;display:grid;gap:10px}
 .ct-facts div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.5;padding-bottom:10px;border-bottom:1px solid #EEF2FA}
 .ct-facts dt{color:#5A6785;font-weight:600}.ct-facts dd{margin:0;color:#0B1B4D;font-weight:600}
+.ct-tet{margin:8px 0 0;font-size:13px;line-height:1.5;color:#8A4B00;background:#FFF6DD;border-radius:8px;padding:8px 10px}
 .ct-price{width:100%;border-collapse:collapse;font-size:15px}
 .ct-price th{white-space:nowrap;padding-right:12px !important;text-align:left;font-weight:600;color:#3A4A6B;padding:8px 0;border-bottom:1px solid #EEF2FA}
 .ct-price td{text-align:right;font-weight:800;color:#0043D2;padding:8px 0;border-bottom:1px solid #EEF2FA;white-space:nowrap}
@@ -280,6 +281,67 @@ a[href^="#"]:hover,button:hover{opacity:.9}
 .ft-bot{border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:13px;color:#9FB2E3;padding:16px 24px}
 @media (max-width:900px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
 @media (max-width:520px){.ft-in{grid-template-columns:1fr;gap:24px;padding:36px 20px 24px}}
+
+/* ===== DEV THEME (trang chủ) ===== */
+body.dev{--dv:#2F6BF5;--dvd:#0A3BC9;--ln:#DCE6F8}
+body.dev section{position:relative}
+body.dev section h2{background:linear-gradient(100deg,var(--dvd),var(--dv) 55%,#6FA0FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em;font-size:clamp(28px,3.6vw,42px)!important;line-height:1.15!important}
+body.dev [style*="background: #E3ECFF"][style*="999px"],body.dev [style*="background: #FFC72C"][style*="999px"],body.dev [style*="background:#FFC72C"][style*="999px"],body.dev .tm-pill,body.dev .ct-badge{background:transparent!important;border:1.5px solid var(--dv)!important;color:var(--dv)!important;border-radius:4px!important;letter-spacing:.6px;box-shadow:none!important}
+body.dev [style*="background: #FFC72C"][style*="border-radius: 8px"]{background:var(--dv)!important;color:#FFFFFF!important;border-radius:4px!important}
+/* dải 3 chứng chỉ */
+body.dev section[style*="background: #0043D2; color: #FFFFFF"]{background:#FFFFFF!important;color:#0B1B4D!important;border-top:1.5px solid var(--dv);border-bottom:1.5px solid var(--dv)}
+body.dev section[style*="background: #0043D2; color: #FFFFFF"] [style*="font-size: 22px"]{color:var(--dv)}
+body.dev section[style*="background: #0043D2; color: #FFFFFF"] [style*="color: #DCE6FF"]{color:#5A6785!important}
+@media(min-width:800px){body.dev section[style*="background: #0043D2; color: #FFFFFF"]>div>div+div{border-left:1.5px solid var(--ln);padding-left:24px}}
+/* chuẩn đầu ra */
+body.dev #chuan-dau-ra .cd-card{background:#FFFFFF!important;color:#0B1B4D!important;border:1.5px solid var(--dv);border-radius:6px!important}
+body.dev #chuan-dau-ra .cd-card>div:first-child{color:var(--dv)!important;letter-spacing:.6px}
+body.dev #chuan-dau-ra .cd-card>div:last-child{color:#5A6785!important}
+body.dev .or-box{box-shadow:none;border:1px solid var(--ln);border-radius:4px;background:#F8FAFF}
+body.dev .or-mid::before{border-color:var(--ln)!important}
+body.dev .or-mid span{background:#FFFFFF;color:var(--dv);border:1.5px solid var(--dv);box-shadow:0 0 0 4px #FFFFFF}
+/* thẻ khóa học */
+body.dev .course-grid>div{border:1.5px solid var(--ln)!important;border-radius:6px!important;transition:border-color .2s}
+body.dev .course-grid>div:hover{border-color:var(--dv)!important}
+body.dev .course-grid [style*="background: #F3F7FF"]{background:#FFFFFF!important;border:1px dashed var(--ln);border-radius:4px!important}
+body.dev .course-grid h3{color:var(--dv)!important}
+body.dev a[href="#dang-ky"][style*="background: #0043D2"]{background:var(--dv)!important}
+/* chi tiết khóa */
+body.dev #chi-tiet{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
+body.dev .ct-main,body.dev .ct-side{border:1.5px solid var(--ln);border-radius:6px}
+body.dev .ct-tab{border-radius:4px;border:1.5px solid var(--ln)}
+body.dev .ct-tab[aria-selected="true"]{background:var(--dv);border-color:var(--dv)}
+/* vinh danh */
+body.dev #vinh-danh{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
+body.dev #vinh-danh [style*="color: #DCE6FF"]{color:#5A6785!important}
+body.dev .vd-tab{border:1.5px solid var(--ln);color:var(--dv);border-radius:4px}
+body.dev .vd-tab span{background:#EEF3FF}
+body.dev .vd-tab[aria-selected="true"]{background:var(--dv);border-color:var(--dv);color:#FFFFFF}
+body.dev .vd-nav{border:1.5px solid var(--dv);color:var(--dv)}
+body.dev .vd-nav:hover{background:var(--dv);color:#FFFFFF}
+/* cảm nhận, cơ sở, tài liệu */
+body.dev .tm-card{border-radius:6px}
+body.dev .tm-cta{background:#FFFFFF;border:1.5px solid var(--dv);border-radius:6px}
+body.dev .tm-cta a{background:var(--dv);box-shadow:none}
+body.dev #co-so{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
+body.dev .cs-card{border-radius:6px;box-shadow:none}
+body.dev .cs-badge{background:#FFFFFF;color:var(--dv);border:1.5px solid var(--dv);border-radius:4px;box-shadow:none}
+body.dev .cs-badge b,body.dev .cs-badge svg{color:var(--dv)}
+body.dev #tai-lieu-teaser{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
+body.dev #tai-lieu-teaser a[style*="border-radius:18px"]{border-radius:6px!important}
+body.dev .fq-item{border-radius:6px!important}
+/* form */
+body.dev #dang-ky{background:#FFFFFF!important;border-top:1px solid #EEF2FA}
+body.dev #dang-ky>div>div:first-child{color:#0B1B4D!important}
+body.dev #dang-ky [style*="color: #DCE6FF"]{color:#5A6785!important}
+body.dev #dang-ky .dk-perks li{color:#0B1B4D}
+body.dev .lf{border:1.5px solid var(--dv);border-radius:6px;box-shadow:none}
+/* chấm trang trí góc */
+body.dev #chuan-dau-ra::after,body.dev #vinh-danh::after,body.dev #dang-ky::after,body.dev #chi-tiet::after{content:"";position:absolute;width:36px;height:24px;background-image:radial-gradient(var(--dv) 2.6px,transparent 3px);background-size:12px 12px;opacity:.9;pointer-events:none}
+body.dev #chuan-dau-ra::after{right:24px;top:40px}
+body.dev #chi-tiet::after{left:24px;top:40px}
+body.dev #vinh-danh::after{right:24px;bottom:30px}
+body.dev #dang-ky::after{left:24px;bottom:30px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
