@@ -6,7 +6,7 @@ header{position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(10,42,138,.08
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a{color:#0043D2}a:hover{color:#0A2A8A}
 input,select{font:inherit}
-.gridbg{background:linear-gradient(180deg,#F5F9FF 0%,#EAF1FF 100%)}.herobg{position:relative;overflow:hidden;background:linear-gradient(115deg,#F8FBFF 0%,#EDF3FF 45%,#DCE8FF 100%)}.herobg>*{position:relative;z-index:1}.herobg::after{content:"";position:absolute;z-index:0;inset:0;background:url(/assets/hero-waves-v2.svg) center bottom/cover no-repeat;pointer-events:none}.herobg::before{content:"";position:absolute;z-index:0;width:560px;height:560px;right:4%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 68%);pointer-events:none}
+.gridbg{background:linear-gradient(180deg,#F5F9FF 0%,#EAF1FF 100%)}.herobg{position:relative;overflow:hidden;background:linear-gradient(100deg,rgba(255,255,255,.97) 0%,rgba(250,252,255,.92) 42%,rgba(244,248,255,.62) 100%),url(/assets/blog/lop-mos-offline.webp) center 35%/cover no-repeat}.herobg>*{position:relative;z-index:1}.herobg::before{content:"";position:absolute;z-index:0;width:560px;height:560px;right:4%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 68%);pointer-events:none}
 
 html{scroll-behavior:smooth}
 *{box-sizing:border-box}
