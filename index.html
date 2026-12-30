@@ -46,7 +46,7 @@ header{position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(10,42,138,.08
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a{color:#0043D2}a:hover{color:#0A2A8A}
 input,select{font:inherit}
-.gridbg{background:linear-gradient(180deg,#F5F9FF 0%,#EAF1FF 100%)}.hx{background:#FFFFFF !important}.hx::before,.hx::after{display:none !important}
+.gridbg{background:linear-gradient(180deg,#F5F9FF 0%,#EAF1FF 100%)}
 .hx-in{position:relative;max-width:1360px;margin:0 auto;padding:34px 24px 40px;text-align:center}
 .hx-top{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:1.2px;color:#0B1B4D}
 .hx-top img{width:22px;height:22px;border-radius:50%}
@@ -406,6 +406,13 @@ body.dev .dk-perks{gap:12px}
 body.dev .dk-perks li{background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 16px 12px 50px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(5,25,110,.15);max-width:440px}
 body.dev .dk-perks li::before{left:14px;top:50%;transform:translateY(-50%);background:#FFFFFF;color:#2F6BF5}
 body.dev .lf{background:rgba(255,255,255,.97)}
+
+/* hero nền xanh nhạt + lưới trắng */
+.hx{position:relative;overflow:hidden;background:linear-gradient(180deg,#C9DFFF 0%,#DDEBFF 38%,#F1F6FF 72%,#FFFFFF 100%)!important}
+.hx::before{content:"";position:absolute;inset:0;width:auto;height:auto;transform:none;border-radius:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.8) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.8) 1.5px,transparent 1.5px);background-size:72px 72px;background-position:center -1px;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.7) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.7) 55%,transparent 100%);opacity:.9}
+.hx::after{content:"";position:absolute;transform:none;z-index:0;width:520px;height:520px;right:-120px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 65%);pointer-events:none}
+.hx-in{position:relative;z-index:1}
+.hx .hx-card{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
