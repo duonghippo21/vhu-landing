@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0043D2" stop-opacity=".0"/><stop offset=".45" stop-color="#1F5FE6" stop-opacity=".32"/><stop offset="1" stop-color="#3D7BFF" stop-opacity=".6"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA8FF" stop-opacity="0"/><stop offset=".5" stop-color="#6F9CFF" stop-opacity=".5"/><stop offset="1" stop-color="#1F5FE6" stop-opacity=".65"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".2"/></linearGradient>
+<linearGradient id="g4" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFC72C" stop-opacity="0"/><stop offset=".6" stop-color="#FFC72C" stop-opacity=".28"/><stop offset="1" stop-color="#FFC72C" stop-opacity="0"/></linearGradient>
+<linearGradient id="g5" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6BF0" stop-opacity=".45"/><stop offset="1" stop-color="#8FB4FF" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M1500 -40 C 1380 60, 1240 60, 1120 20 S 900 -60, 760 -40 L 1500 -40 Z" fill="url(#g5)"/>
+<path d="M1500 40 C 1360 150, 1180 150, 1040 90" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/>
+<path d="M-40 520 C 260 600, 520 420, 820 430 S 1260 520, 1500 300 L 1500 640 L -40 640 Z" fill="url(#g1)"/>
+<path d="M-40 600 C 300 560, 560 330, 900 360 S 1300 250, 1500 120 L 1500 200 C 1300 330, 1080 420, 900 420 S 360 600, -40 640 Z" fill="url(#g2)"/>
+<path d="M600 640 C 820 520, 1000 470, 1180 470 S 1420 420, 1500 360 L 1500 640 Z" fill="#0043D2" fill-opacity=".16"/>
+<g fill="none" stroke="url(#g3)" stroke-linecap="round">
+<path d="M-40 470 C 260 560, 560 360, 880 380 S 1300 300, 1500 170" stroke-width="2.2"/>
+<path d="M-40 490 C 270 575, 570 378, 885 398 S 1305 318, 1500 192" stroke-width="1.4" stroke-opacity=".7"/>
+<path d="M-40 510 C 280 590, 580 396, 890 416 S 1310 336, 1500 214" stroke-width="1" stroke-opacity=".5"/>
+<path d="M-40 530 C 290 605, 590 414, 895 434 S 1315 354, 1500 236" stroke-width=".8" stroke-opacity=".35"/>
+</g>
+<path d="M-40 580 C 380 520, 700 520, 1000 560 S 1350 600, 1500 560" fill="none" stroke="url(#g4)" stroke-width="3"/>
+</svg>
